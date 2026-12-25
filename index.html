@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>人間タワー</title>
+<meta name="description" content="人の肩をつかんで登り、頂上で手を挙げ、崩れる前に降りてくる3Dゲーム。">
+<meta name="theme-color" content="#5a2f4f">
+<link rel="canonical" href="https://techgymjp.github.io/castell/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="人間タワー / Human Tower">
+<meta property="og:description" content="登って、手を挙げて、崩れる前に降りてこよう。 Climb up, raise your hand, get back down.">
+<meta property="og:url" content="https://techgymjp.github.io/castell/">
+<meta property="og:image" content="https://techgymjp.github.io/castell/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="modulepreload" href="vendor/three.js">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="loading">
+<canvas id="view"></canvas>
+<div id="pad"></div>
+<div id="bubble" hidden></div>
+<div id="hint" aria-hidden="true"></div>
+
+<button id="sound" class="round" type="button"></button>
+
+<section id="loading" class="screen">
+  <p class="safe" data-t="safe"></p>
+  <div class="bar"><i id="bar"></i></div>
+  <p data-t="loading"></p>
+</section>
+
+<section id="title" class="screen">
+  <h1 data-t="title"></h1>
+  <div class="menu">
+    <button class="main" id="start" type="button" data-t="start"></button>
+    <button id="openHow" type="button" data-t="howto"></button>
+    <select id="lang" aria-label="Language"></select>
+  </div>
+</section>
+
+<section id="how" class="screen">
+  <div class="sheet"><div class="scroll">
+    <h2 data-t="howto"></h2>
+    <p data-t="goal"></p>
+    <ul id="controls"></ul>
+    <p data-t="tip1"></p><p data-t="tip2"></p><p data-t="tip3"></p>
+    <p class="safe" data-t="safe"></p>
+    </div>
+    <button class="main" id="closeHow" type="button" data-t="back"></button>
+  </div>
+</section>
+
+<section id="result" class="screen">
+  <div class="card">
+    <h2 id="rTitle"></h2><p id="rSub"></p>
+    <dl><div><dt data-t="levels"></dt><dd id="rLevels"></dd></div><div><dt data-t="time"></dt><dd id="rTime"></dd></div></dl>
+    <button class="main" id="again" type="button" data-t="again"></button>
+    <div class="row"><button id="share" type="button" data-t="share"></button><button id="home" type="button" data-t="home"></button></div>
+  </div>
+</section>
+<div id="toast" role="status"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
