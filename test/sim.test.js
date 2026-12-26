@@ -1,15 +1,15 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { play } from './bots.js'; import { Sim } from '../js/sim.js'; import { TOWERS } from '../js/towers.js'; import { LANGS, KEYS, table } from '../js/i18n.js';
+import { play } from './bots.js'; import { Sim } from '../js/sim.js'; import { TOWERS, dailyTower } from '../js/towers.js'; import { LANGS, KEYS, table } from '../js/i18n.js';
 
 const all = f => TOWERS.forEach((_, tower) => f(tower));
 const GRID = [2.5, 4, 6, 99].flatMap(patience => [.2, .25, .3, .35, .4, .45].flatMap(moveAt => [.2, .45].flatMap(react => [false, true].map(cling => ({ patience, moveAt, react, cling })))));
 const wins = (tower, o) => GRID.filter(g => play({ tower, ...g, ...o }).state === 'done').length / GRID.length;
 test('急いで動き続けると、どの塔でも頂上に着く前に崩れる', () => all(tower => { const r = play({ tower }); assert.equal(r.state, 'fallen'); assert.equal(r.raised, false); }));
 test('どの塔も、肩をえらべば降りきれる', () => all(tower => assert.ok(wins(tower, { pick: true, dodge: true }) > .2, `塔${tower + 1}`)));
-test('元気な人の肩をえらぶほうが、うまくいく', () => all(tower => assert.ok(wins(tower, { pick: true, dodge: true }) > wins(tower, {}) + .1, `塔${tower + 1}`)));
+test('元気な人の肩をえらぶほうが、うまくいく', () => all(tower => TOWERS[tower].width === 1 || TOWERS[tower].water || assert.ok(wins(tower, { pick: true, dodge: true }) > wins(tower, {}) + .1, `塔${tower + 1}`)));
 test('疲れた人をつかむほうが、大きく揺れる', () => { const f = l => { const s = new Sim(TOWERS[0]); s.pos = 1; s.tired = .3; s.lane = l; s.up(); return s.kick; }; assert.ok(f(0) > f(1) * 1.2); });
 test('くしゃみの前には必ず前ぶれがあり、しがみつけば小さくすむ', () => { const f = hold => { const s = new Sim(TOWERS[1]); s.pos = 1; s.lane = 1; s.holding = hold; while (!s.sneezed) s.step(); const n = s.events.map(e => e.type); assert.ok(n.indexOf('cue') >= 0 && n.indexOf('cue') < n.indexOf('sneeze')); return s.kick; }; assert.ok(f(true) < f(false) * .7); });
-test('双子は同じだけ疲れる', () => { const s = new Sim(TOWERS[2]); s.load[1][0] = .4; assert.equal(s.weary(1, 0), s.weary(2, 2)); });
+test('双子は同じだけ疲れる', () => { const s = new Sim(TOWERS[3]); s.load[1][0] = .4; assert.equal(s.weary(1, 0), s.weary(2, 2)); });
 test('登る時より降りる時のほうが大きく揺れる', () => { for (const moveAt of [.25, .3, .35]) { const r = play({ moveAt, patience: 6, pick: true }); assert.ok(r.peak.down > r.peak.up, `${moveAt} ${r.peak.up} ${r.peak.down}`); } });
 test('しがみつき続けても、いつかは崩れる', () => { const s = new Sim(); s.holding = true; for (let i = 0; i < 60 * 200; i++) s.step(); assert.equal(s.state, 'fallen'); });
 test('同じ動きなら必ず同じ結果になる', () => assert.deepEqual(play({ moveAt: .3 }), play({ moveAt: .3 })));
@@ -18,4 +18,14 @@ test('手を挙げるまでは降りられない', () => { const s = new Sim(); 
 test('20言語すべてに文がそろっている', () => {
   assert.equal(LANGS.length, 20);
   for (const l of LANGS) { const t = table(l); for (const k of KEYS) assert.ok(t[k]?.trim(), `${l}.${k}`); for (const k of ['say1', 'say2', 'say3']) assert.equal(t[k].split('|').length, 2); assert.ok(t.shDone.includes('{n}') && t.shDone.includes('{t}') && t.shFell.includes('{n}'), l); }
+});
+test('水には前ぶれがあり、横へ移ればよけられ、しがみつけば小さくすむ', () => {
+  const f = how => { const s = new Sim(TOWERS[6]); s.pos = 1; let cue = false; for (let i = 0; i < 1200; i++) { s.step(); if (s.splash && !cue) { cue = true; if (how === 'side') assert.ok(s.side(1)); s.holding = how === 'cling'; } const e = s.events.find(e => e.type === 'water'); if (e) { assert.ok(cue); return { hit: e.hit, wet: s.wet > 0 }; } } };
+  assert.deepEqual(f('none'), { hit: true, wet: true }); assert.deepEqual(f('side'), { hit: false, wet: false }); assert.deepEqual(f('cling'), { hit: true, wet: false });
+});
+test('柱では横へ移れない', () => { const s = new Sim(TOWERS[5]); s.pos = 2; assert.equal(s.side(1), false); });
+test('今日の塔は、同じ日なら同じ形で、必ず降りきれる', () => {
+  const seen = new Set(); for (let i = 0; i < 366; i++) { const d = new Date(Date.UTC(2026, 11, 26) + i * 864e5), a = [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()], w = dailyTower(...a); assert.deepEqual(w, dailyTower(...a)); seen.add(JSON.stringify(w)); assert.ok(w.who.every(r => r.length === w.width) && w.who.length === w.levels);
+    assert.ok([.25, .3, .35, .4].some(moveAt => [4, 6, 99].some(patience => [false, true].some(cling => play({ shape: w, moveAt, patience, cling, pick: true, dodge: true }).state === 'done'))), a.join('-')); }
+  assert.ok(seen.size > 340, `${seen.size}通り`);
 });

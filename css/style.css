@@ -42,8 +42,13 @@ select { text-align: center; text-align-last: center; appearance: none; backgrou
 .sheet .main { flex: none; }
 .sheet .safe { font-weight: 800; color: #a8341c; }
 
-#result { align-items: flex-end; justify-content: center; }
-.card { width: min(400px, 100%); background: var(--cream); border-radius: 24px; padding: 20px; display: grid; gap: 12px; text-align: center; animation: rise .35s cubic-bezier(.2, 1.2, .4, 1); }
+#result { flex-direction: column; align-items: center; justify-content: flex-end; gap: 14px; padding-top: calc(env(safe-area-inset-top) + 14px); }
+#photo { flex: 0 1 380px; min-height: 0; aspect-ratio: 4/5; background: #fffdf7; padding: 8px 8px 26px; box-shadow: 0 8px 24px #2b12205c; transform: rotate(-3deg); animation: snap .45s .15s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+#photo canvas { position: static; width: 100%; height: 100%; object-fit: cover; }
+@keyframes snap { from { transform: rotate(9deg) scale(1.5); opacity: 0; } }
+#dailyMark { margin-inline-start: 8px; color: var(--clay); }
+#dailyMark:empty { display: none; }
+.card { flex: none; width: min(400px, 100%); background: var(--cream); border-radius: 24px; padding: 20px; display: grid; gap: 12px; text-align: center; animation: rise .35s cubic-bezier(.2, 1.2, .4, 1); }
 @keyframes rise { from { transform: translateY(60px); opacity: 0; } }
 .card h2 { font-size: 1.9rem; line-height: 1.2; font-weight: 900; color: var(--clay); text-wrap: balance; }
 .card dl { display: flex; justify-content: center; gap: 36px; }
@@ -70,7 +75,7 @@ svg .mv { animation: up 1.3s ease-in-out infinite; } .down svg .mv { animation-n
 
 @media (min-aspect-ratio: 1/1) {
   h1 { margin-top: 1vh; font-size: clamp(2.2rem, 11vh, 4.6rem); }
-  #result { align-items: center; justify-content: flex-end; padding-inline-end: max(24px, 7vw); }
+  #result { flex-direction: row; justify-content: flex-end; gap: 34px; padding-inline-end: max(24px, 7vw); } #photo { flex: none; height: min(70vh, 480px); }
 }
 @media (max-height: 480px) { .menu { width: auto; grid-auto-flow: column; } .card { gap: 7px; padding: 14px 20px; } }
-@media (prefers-reduced-motion: reduce) { .card, svg .mv { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .card, #photo, svg .mv { animation: none; } }

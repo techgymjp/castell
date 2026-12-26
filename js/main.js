@@ -1,5 +1,5 @@
 import { Sim, STEP } from './sim.js';
-import { TOWERS } from './towers.js';
+import { TOWERS, dailyTower } from './towers.js';
 import { View } from './view.js';
 import { loadPeople } from './people.js';
 import { loadWorld } from './world.js';
@@ -44,7 +44,13 @@ let screen = 'loading', mode = 'title';
 const show = s => { screen = s; document.body.dataset.screen = s; if (s === 'title') fitTitle(); };
 let open = Math.min(TOWERS.length - 1, Math.max(0, +store.get('open') || 0)), cur = open; // open: 遊べる塔の番号の上限
 const sim = new Sim(TOWERS[cur]); let view, sided = store.get('sided') === '1';
-function choose(n) { cur = n; sim.setTower(TOWERS[n]); view?.reset(sim); drawTowers(); }
+let daily = null; // 今日の塔に挑んでいる間は、その日付
+const today = () => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), key: `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}` }; };
+const dailyResult = () => { try { const r = JSON.parse(store.get('daily')); return r?.key === today().key && ['done', 'half', 'fell'].includes(r.kind) && Number.isFinite(r.n) && Number.isFinite(r.time) ? r : null; } catch { return null; } };
+function drawDaily() { const r = dailyResult(); $('dailyMark').textContent = r ? { done: '★', half: '☆', fell: '✓' }[r.kind] : ''; }
+function openDaily() { const t = today(), r = dailyResult(); daily = t; if (r) { audio.unlock(); view.photo = photoOf === t.key ? dailyPhoto : null; showResult(r); return; } sim.setTower(dailyTower(t.y, t.m, t.d)); begin(); }
+let dailyPhoto = null, photoOf = '';
+function choose(n) { daily = null; cur = n; sim.setTower(TOWERS[n]); view?.reset(sim); drawTowers(); }
 function drawTowers() { const e = $('towers'); e.replaceChildren(); if (open) for (let i = 0; i <= open; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.className = i === cur ? 'on' : ''; b.setAttribute('aria-pressed', i === cur); b.onclick = () => choose(i); e.append(b); } }
 
 let acc = 0, script = [], hintNow = '', idle = 0, talkAt = 0, breathAt = 0, heartAt = 0, bub = null, turn = 0, result = null, peakPos = 0, roar = null;
@@ -53,8 +59,8 @@ function begin() {
   audio.unlock(); sim.reset(); view.reset(sim); acc = 0; frames = slow = 0; script = []; bub = null; idle = 0; talkAt = 1.6; breathAt = heartAt = 0; result = null; press = null; queued = null; peakPos = 0; roar = null;
   mode = 'play'; show('play'); audio.crowd(.16); audio.music(1); audio.play('drum', .7);
 }
-function toTitle() { sim.reset(); view.reset(sim); drawTowers(); audio.music(5, .55); script = []; bub = null; mode = 'title'; show('title'); audio.crowd(.16); }
-$('start').onclick = begin; $('again').onclick = begin; $('next').onclick = () => { choose(cur + 1); begin(); }; $('home').onclick = toTitle;
+function toTitle() { if (daily) { daily = null; sim.setTower(TOWERS[cur]); } sim.reset(); view.reset(sim); drawDaily(); drawTowers(); audio.music(5, .55); script = []; bub = null; mode = 'title'; show('title'); audio.crowd(.16); }
+$('start').onclick = begin; $('daily').onclick = openDaily; $('again').onclick = begin; $('next').onclick = () => { choose(cur + 1); begin(); }; $('home').onclick = toTitle;
 $('openHow').onclick = () => show('how'); $('closeHow').onclick = () => show('title');
 
 // ---- 入力：指1本（はじく・押し続ける・押す） ----
@@ -93,7 +99,7 @@ function drawBubble(dt) {
   b.style.transform = `translate(${bub.x.toFixed(1)}px,${bub.y.toFixed(1)}px)`;
 }
 function talk() {
-  turn++; const tier = Math.max(0, Math.min(sim.levels - 1, sim.pos - (turn % 2))), lane = (sim.lane + 1 + (turn >> 1) % 2) % 3, who = tier * 3 + lane, f = sim.weary(tier, lane), lvl = f < .15 ? 1 : f < .3 ? 2 : 3;
+  turn++; const tier = Math.max(0, Math.min(sim.levels - 1, sim.pos - (turn % 2))), lane = (sim.lane + 1 + (turn >> 1) % 2) % sim.width, who = tier * sim.width + lane, f = sim.weary(tier, lane), lvl = f < .15 ? 1 : f < .3 ? 2 : 3;
   say(who, pickLine('say' + lvl), ['', 'weary', 'help'][lvl - 1], 2); audio.play(['okay', 'strain', 'panic'][lvl - 1], .5, .88 + (turn % 4) * .1);
   talkAt = sim.time + [5.5, 4.4, 3.2][lvl - 1];
 }
@@ -102,13 +108,16 @@ function talk() {
 function on(e) {
   if (e.type === 'move') { audio.play('grab', .6, 1, .12); audio.play('grab', .45, .85, .5); audio.play(e.dir > 0 ? 'hup' : 'hupDown', .4, 1.05); if (e.sway > .38) { audio.play('gasp', .55); } if (view.sinceRaise > 0 && bub?.who === 'climber') bub = null; }
   if (e.type === 'move' && e.d && !sided) { sided = true; store.set('sided', 1); }
-  if (e.type === 'move' && e.pick > 1.25) later(.35, () => { if (sim.state === 'play') { say(e.tier * 3 + e.lane, pickLine('say3'), 'help', 1.5); audio.play('strain', .6, 1.1); } });
+  if (e.type === 'move' && e.pick > 1.25) later(.35, () => { if (sim.state === 'play') { say(e.tier * sim.width + e.lane, pickLine('say3'), 'help', 1.5); audio.play('strain', .6, 1.1); } });
   if (e.type === 'arrive') { audio.play('grab', .4, .7); if (!sim.raised) audio.music(sim.atTop ? 0 : 1 + 4 * sim.pos / (sim.levels - 1), 1, sim.atTop ? .25 : .5); if (sim.pos > peakPos && !sim.raised) { peakPos = sim.pos; audio.crowd(sim.atTop ? .06 : .16 + .1 * sim.pos / sim.levels); if (!sim.atTop) { audio.play('yay', .4 + .35 * sim.pos / sim.levels, .94 + sim.pos * .03); view.pop = .7; } } }
-  if (e.type === 'cue') { say(e.tier * 3 + e.lane, T.cue, 'weary', 1.4); audio.play('cue', .7); talkAt = Math.max(talkAt, sim.time + 3); }
-  if (e.type === 'sneeze') { view.who(e.tier, e.lane).sneeze = 1; say(e.tier * 3 + e.lane, T.sneeze, 'help', 1.1); audio.play('sneeze', .95); if (e.near) { audio.play('gasp', .5, 1, .15); navigator.vibrate?.(40); } }
+  if (e.type === 'waterCue') { view.splash(e.lane, sim.T.waterCue); say('climber', T.splash, 'help', 1.7); audio.play('water', .8, 1, sim.T.waterCue - .74); audio.play('gasp', .35); }
+  if (e.type === 'water' && e.hit && !e.cling) { audio.play('strain', .5, 1.35); navigator.vibrate?.(40); }
+  if (e.type === 'cue') { say(e.tier * sim.width + e.lane, T.cue, 'weary', 1.4); audio.play('cue', .7); talkAt = Math.max(talkAt, sim.time + 3); }
+  if (e.type === 'sneeze') { view.who(e.tier, e.lane).sneeze = 1; say(e.tier * sim.width + e.lane, T.sneeze, 'help', 1.1); audio.play('sneeze', .95); if (e.near) { audio.play('gasp', .5, 1, .15); navigator.vibrate?.(40); } }
   if (e.type === 'needRaise') idle = 9;
   if (e.type === 'raise') {
     bub = null; audio.crowd(.02, .08); talkAt = sim.time + 5.4;
+    if (sim.tower.pot) later(.36, () => { view.world.breakPot(); audio.play('crack', .9); });
     later(.4, () => { roar = audio.play('cheer', 1); audio.play('cheer', .5, 1.12, .35); audio.play('yay', .8); audio.crowd(.4, .2); view.world.burst(0, view.TOP + 2, .4); });
     later(3, () => { if (roar) roar.gain.setTargetAtTime(0, audio.ctx.currentTime, .45); audio.crowd(.04); audio.music(1, .35, 1.2); audio.play('breath', .9); breathAt = sim.time + 2.2; say('climber', T.realize, '', 2.4); });
   }
@@ -117,18 +126,29 @@ function on(e) {
     for (let i = 0; i < 5; i++) audio.play('soft', .55, .85 + i * .09, .85 + i * .16);
     later(1.1, () => view.world.burst(0, 1.6, .8, 2)); later(1.25, () => { audio.play('laugh', .8); audio.play('yay', .5, .95, .3); audio.music(3, .5, .8); }); later(1.5, () => finish(e.raised ? 'half' : 'fell'));
   }
-  if (e.type === 'done') { bub = null; audio.crowd(.45, .2); audio.music(5, 1.25, .15); audio.play('cheer', 1); audio.play('cheer', .7, 1.1, 1.6); audio.play('yay', .9); view.world.burst(.4, 2.4, 1.6, 4); later(2.2, () => finish('done')); later(6, () => audio.crowd(.2, 1.5)); }
+  if (e.type === 'done') { bub = null; audio.crowd(.45, .2); audio.music(5, 1.25, .15); audio.play('cheer', 1); audio.play('cheer', .7, 1.1, 1.6); audio.play('yay', .9); view.world.burst(.4, 2.4, 1.6, 4); later(1.3, () => audio.play('yay', .6)); later(2.5, () => audio.play('yay', .6, 1.05)); later(4.4, () => finish('done')); later(6, () => audio.crowd(.2, 1.5)); }
 }
 function seconds(s) { try { return new Intl.NumberFormat(lang, { style: 'unit', unit: 'second', unitDisplay: 'short', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(s); } catch { return s.toFixed(1) + ' s'; } }
 function finish(kind) {
-  result = { kind, n: kind === 'fell' ? Math.max(1, sim.best) : sim.levels, t: seconds(sim.time) };
-  const last = cur === TOWERS.length - 1, won = kind === 'done'; if (won && !last && open < cur + 1) { open = cur + 1; store.set('open', open); }
-  const nx = !last && open > cur; $('next').hidden = !(won && nx); $('again').className = won && nx ? '' : 'main';
-  $('rTitle').textContent = T[kind]; $('rSub').textContent = won && last ? T.all : T[kind + 'Sub']; $('rLevels').textContent = kind === 'fell' ? sim.best : result.n; $('rTime').textContent = result.t; show('result');
+  const r = { kind, n: kind === 'fell' ? sim.best : sim.levels, time: sim.time };
+  if (daily) { store.set('daily', JSON.stringify({ ...r, key: daily.key })); dailyPhoto = view.photo; photoOf = daily.key; }
+  else if (kind === 'done' && cur < TOWERS.length - 1 && open < cur + 1) { open = cur + 1; store.set('open', open); }
+  showResult(r);
+}
+let shown = null; // 結果画面に出ている写真
+// シェアを押したその場で作る（あとから届くのを待つと、すぐ押した時に写真が付かない）
+function photoFile() { try { const b = atob(shown.toDataURL('image/jpeg', .88).split(',')[1]); return new File([Uint8Array.from(b, c => c.charCodeAt(0))], 'castell.jpg', { type: 'image/jpeg' }); } catch { return null; } }
+function showResult(r) {
+  const { kind } = r, last = !daily && cur === TOWERS.length - 1, won = kind === 'done', next = !daily && won && !last; result = { kind, n: r.n, t: seconds(r.time), day: daily && `${T.daily} ${new Intl.DateTimeFormat(lang, { month: 'numeric', day: 'numeric' }).format(new Date(daily.y, daily.m - 1, daily.d))}` };
+  $('next').hidden = !next; $('again').hidden = !!daily; $('again').className = next ? '' : 'main';
+  $('rTitle').textContent = T[kind]; $('rSub').textContent = daily ? T.dailyDone : won && last ? T.all : T[kind + 'Sub']; $('rLevels').textContent = r.n; $('rTime').textContent = result.t;
+  const p = $('photo'), c = kind !== 'fell' && view.photo; shown = c || null; p.replaceChildren(); p.hidden = !c;
+  if (c) p.append(c);
+  show('result');
 }
 
 // ---- シェア ----
-const shareText = () => T[{ done: 'shDone', half: 'shHalf', fell: 'shFell' }[result.kind]].replace('{n}', result.n).replace('{t}', result.t) + ' #techgym';
+const shareText = () => (result.day ? result.day + '\n' : '') + T[{ done: 'shDone', half: 'shHalf', fell: 'shFell' }[result.kind]].replace('{n}', Math.max(1, result.n)).replace('{t}', result.t) + ' #techgym';
 let toastT; const toast = s => { $('toast').textContent = s; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 1800); };
 async function copy(s) {
   try { await navigator.clipboard.writeText(s); } catch { const a = document.createElement('textarea'); a.value = s; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
@@ -136,7 +156,7 @@ async function copy(s) {
 }
 $('share').onclick = async () => {
   const text = shareText();
-  if (navigator.share) { try { await navigator.share({ text, url: URL_WEB }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  if (navigator.share) { try { const f = shown && navigator.canShare && photoFile(), files = f ? [f] : null; await navigator.share(files && navigator.canShare?.({ files }) ? { text: `${text}\n${URL_WEB}`, files } : { text, url: URL_WEB }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   copy(`${text}\n${URL_WEB}`);
 };
 
@@ -146,7 +166,7 @@ $('sound').onclick = () => { audio.unlock(); setMuted(!audio.muted); };
 document.addEventListener('visibilitychange', () => { audio.suspend(document.hidden); last = 0; });
 
 // ---- 手引きの絵：文字なしで、次にすることだけを見せる ----
-const next = d => { const t = sim.heldTier(sim.pos + 1), l = (sim.lane + d) % 3; return sim.weary(t, l) + (sim.tower.who[t][l] === 'r' ? .15 : 0); };
+const next = d => { const t = sim.heldTier(sim.pos + 1), l = (sim.lane + d) % sim.width; return sim.weary(t, l) + (sim.tower.who[t][l] === 'r' ? .15 : 0); };
 function hint() {
   let h = '';
   if (live() && !sim.busy) {
@@ -192,11 +212,11 @@ function frame(now) {
   const sound = audio.loadAll(p => { pb = p; bar(); });
   let kit, tex; try { [kit, tex] = await Promise.all([loadPeople(), loadWorld()]); } catch (e) { console.error(e); $('loading').lastElementChild.textContent = '↻'; $('loading').onclick = () => location.reload(); return; }
   pa = 1; bar();
-  try { view = new View($('view'), kit, tex, lite); view.resize(); view.reset(sim); drawTowers(); } catch (e) { console.error(e); $('loading').lastElementChild.textContent = 'WebGL2 is not available.'; return; }
+  try { view = new View($('view'), kit, tex, lite); view.resize(); view.reset(sim); drawTowers(); drawDaily(); } catch (e) { console.error(e); $('loading').lastElementChild.textContent = 'WebGL2 is not available.'; return; }
   addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { view.resize(); fitTitle(); }, 80); });
   view.update(STEP, sim, 'title'); // 最初の1枚を先に描き、開始直後の引っかかりを防ぐ
   await sound;
   await new Promise(r => setTimeout(r, Math.max(0, 1400 - (performance.now() - t0)))); // 「まねをしないで」を読む時間
   show('title'); requestAnimationFrame(frame);
-  if (q.has('debug')) window.castell = { sim, view, audio, begin, shareText, choose };
+  if (q.has('debug')) window.castell = { sim, view, audio, begin, shareText, choose, openDaily, finish };
 })();

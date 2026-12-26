@@ -5,12 +5,13 @@ export const STEP = 1 / 60;
 
 export class Sim {
   constructor(tower = TOWERS[0], tuning = TUNING) { this.T = tuning; this.setTower(tower); }
-  setTower(tower) { this.tower = tower; this.levels = tower.levels; this.pace = Math.pow(4 / tower.levels, this.T.tireTall); this.reset(); }
+  setTower(tower) { this.tower = tower; this.levels = tower.levels; this.width = tower.width; this.pace = Math.pow(4 / tower.levels, this.T.tireTall); this.reset(); }
   reset() {
     Object.assign(this, {
       time: 0, sway: this.T.swayRest, tired: 0, phase: 0, pos: 0, best: 0, move: null, kick: 0,
       holding: false, raised: false, raiseT: 0, state: 'play', events: [], summitLeft: 0,
-      lane: 0, load: this.tower.who.map(() => [0, 0, 0]), sneezed: 0, cue: false,
+      lane: 0, load: this.tower.who.map(r => r.map(() => 0)), sneezed: 0, cue: false,
+      wet: 0, splash: null, waterAt: this.T.waterFirst,
     });
   }
   emit(type, data) { this.events.push({ type, ...data }); }
@@ -32,14 +33,14 @@ export class Sim {
     if (this.atTop && !this.raised) { this.emit('needRaise'); return false; }
     return this.pos > 0 && this.go(-1, 0);
   }
-  side(d) { return this.pos > 0 && !this.atTop && this.go(0, d); }
+  side(d) { return this.width > 1 && this.pos > 0 && !this.atTop && this.go(0, d); }
   go(dir, d) {
     if (this.state !== 'play' || this.busy) return false;
-    const T = this.T, to = this.pos + dir, lane = (this.lane + d + 3) % 3, tier = this.heldTier(to), tiredHere = this.weary(tier, lane);
-    const dur = d ? T.sideTime : Math.max(to, this.pos) === this.levels ? T.topStepTime : T.stepTime;
+    const T = this.T, to = this.pos + dir, lane = (this.lane + d + this.width) % this.width, tier = this.heldTier(to), tiredHere = this.weary(tier, lane);
+    const dur = (this.wet > 0 ? T.wetSlow : 1) * (d ? T.sideTime * (this.width === 2 ? T.sideFar : 1) : Math.max(to, this.pos) === this.levels ? T.topStepTime : T.stepTime);
     this.move = { from: this.pos, to, t: 0, dur, lane: this.lane, toLane: lane, d };
     const pick = to === 0 ? 1 : Math.min(T.pickMax, Math.max(T.pickMin, 1 + T.pick * (tiredHere - this.tired)));
-    this.kick += (T.moveKick + T.moveKickSway * this.sway) * (1 + T.moveKickTired * this.tired) * (dir < 0 ? T.moveKickDown : d ? T.sideKick : 1) * pick;
+    this.kick += (T.moveKick + T.moveKickSway * this.sway) * (1 + T.moveKickTired * this.tired) * (dir < 0 ? T.moveKickDown : d ? T.sideKick : 1) * pick * T.shake[this.width] * (this.wet > 0 ? T.wetKick : 1);
     this.tired += T.tireMove * this.sway;
     this.emit('move', { dir, d, sway: this.sway, pick, tier, lane });
     return true;
@@ -60,7 +61,7 @@ export class Sim {
 
     this.tired += dt * this.pace * (this.raised ? T.tireDown : T.tireUp) * (cling ? T.tireCling : 1);
     if (this.pos > 0) this.load[this.heldTier()][this.lane] += dt * T.load * (cling ? T.tireCling : 1);
-    this.sneeze(cling);
+    this.sneeze(cling); if (this.tower.water) this.water(cling);
     if (this.summitLeft > 0 && this.raiseT <= 0) {
       const d = Math.min(this.summitLeft, dt * T.tireSummit); this.summitLeft -= d; this.tired += d;
     }
@@ -83,6 +84,19 @@ export class Sim {
       }
     }
     if (this.sway >= this.limit || this.tired >= 1) { this.state = 'fallen'; this.emit('fall', { raised: this.raised }); }
+  }
+  // 水：いまいる列をねらって飛んでくる。前ぶれの間に、となりへ移るか、しがみつけばよい
+  water(cling) {
+    const T = this.T; this.wet = Math.max(0, this.wet - 1 / 60);
+    if (!this.splash) {
+      if (this.time < this.waterAt) return;
+      if (this.pos === 0 || this.move || this.raiseT > 0 || this.atTop) { this.waterAt = this.time + .5; return; }
+      this.splash = { lane: this.lane, at: this.time + T.waterCue }; this.emit('waterCue', { lane: this.lane }); return;
+    }
+    if (this.time < this.splash.at) return;
+    const m = this.move, here = m && m.d && m.t > m.dur * .35 ? m.toLane : this.lane, hit = here === this.splash.lane && this.pos > 0;
+    if (hit) { this.kick += T.waterKick * (cling ? T.waterCling : 1); if (!cling) this.wet = T.wetTime; }
+    this.emit('water', { hit, cling, lane: this.splash.lane }); this.splash = null; this.waterAt = this.time + T.waterEvery;
   }
   // パン屋のくしゃみ：時刻は塔ごとに決まっていて、必ず前ぶれがある
   sneeze(cling) {

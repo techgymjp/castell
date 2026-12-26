@@ -81,5 +81,19 @@ export function buildWorld(scene, tex, { lite }) {
     bits.forEach((b, i) => { b.vy = Math.max(-.8, b.vy - 4 * dt); b.vx *= 1 - dt * .8; b.vz *= 1 - dt * .8; b.x += (b.vx + Math.sin(t * 3 + b.k) * .25) * dt; b.y = Math.max(.02, b.y + b.vy * dt); b.z += b.vz * dt; o.position.set(b.x, b.y, b.z); o.rotation.set(t * 5 + b.k, t * 3 + b.k, 0); o.updateMatrix(); conf.setMatrixAt(i, o.matrix); });
     conf.instanceMatrix.needsUpdate = true;
   };
-  return { burst, confetti, sun, rnd };
+  // 素焼きのつぼ：綱でつるし、花をかざる
+  const pots = new THREE.Group(), clay = new THREE.MeshStandardMaterial({ color: '#b5623a', roughness: .85 }), prof = [[0, -.15], [.07, -.145], [.13, -.09], [.155, -.01], [.14, .07], [.085, .115], [.075, .14], [.1, .165], [.09, .165]].map(p => new THREE.Vector2(...p));
+  const jar = new THREE.Group(), body = new THREE.Mesh(new THREE.LatheGeometry(prof, 24), clay); jar.add(body); clay.side = THREE.DoubleSide; const dotG = new THREE.SphereGeometry(.024, 8, 6), petal = ['#f2a52c', '#f7e3b0', '#d8452f'].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: .8 }));
+  for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, d = new THREE.Mesh(dotG, petal[i % 3]); d.position.set(Math.sin(a) * .155, .035 + Math.cos(a * 3) * .02, Math.cos(a) * .155); jar.add(d); }
+  const ropeM = new THREE.MeshStandardMaterial({ color: '#a98a58', roughness: 1 }), rope = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(-15.4, .6, -6), new THREE.Vector3(0, -.26, 0), new THREE.Vector3(15.4, .6, 6)), 40, .012, 5), ropeM);
+  const garland = []; for (let i = 0; i < 40; i++) { const t = .3 + i / 100, m = new THREE.Mesh(dotG, petal[i % 3]); rope.geometry.parameters.path.getPoint(t, m.position); m.scale.setScalar(1.7); garland.push(m); pots.add(m); }
+  jar.traverse(m => { m.castShadow = true; }); pots.add(jar, rope); pots.visible = false; scene.add(pots);
+  const pot = y => { pots.visible = y > 0; pots.position.y = y; jar.visible = true; }, breakPot = () => { jar.visible = false; chipT = 0; chips.visible = true; };
+  // かけら：外へ飛んで、落ちながら消える（人には当たらない）
+  const chips = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(.045), clay, 16); chips.frustumCulled = false; chips.visible = false; scene.add(chips); let chipT = 9;
+  const flyChips = dt => { if (chipT > 1.4) { chips.visible = false; return; } chipT += dt; for (let i = 0; i < 16; i++) { const a = i * 2.4, r = .12 + chipT * (1.7 + (i % 4) * .4); o.position.set(Math.sin(a) * r, pots.position.y + chipT * (1.2 + (i % 3) * .5) - 3.4 * chipT * chipT, Math.cos(a) * r); o.rotation.set(chipT * 9 + i, chipT * 7, i); o.scale.setScalar(Math.max(.01, 1.4 - chipT)); o.updateMatrix(); chips.setMatrixAt(i, o.matrix); } o.scale.setScalar(1); chips.instanceMatrix.needsUpdate = true; };
+  // 水の滴
+  const DN = lite ? 120 : 220, dropM = new THREE.InstancedMesh(new THREE.SphereGeometry(.017, 6, 4), new THREE.MeshStandardMaterial({ color: '#bfe2f2', roughness: .08, metalness: .1, emissive: '#3f7f9c', emissiveIntensity: .35, transparent: true, opacity: .8 }), DN); dropM.frustumCulled = false; dropM.visible = false; scene.add(dropM);
+  const drops = f => { dropM.visible = !!f; if (!f) return; o.rotation.set(0, 0, 0); for (let i = 0; i < DN; i++) { const s = f(i, DN, o.position); o.scale.setScalar(s ? s * (.6 + (i % 5) * .22) : 0); o.updateMatrix(); dropM.setMatrixAt(i, o.matrix); } o.scale.setScalar(1); dropM.instanceMatrix.needsUpdate = true; };
+  return { pot, breakPot, drops, burst, confetti: (t, dt) => { flyChips(dt); confetti(t, dt); }, sun, rnd };
 }

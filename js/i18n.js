@@ -1,5 +1,5 @@
 // 20言語。1つ目は言語の名前、そのあとの並び順は KEYS と同じ。{n}=段 {t}=時間、| は言い回しの区切り。
-export const KEYS = ['title', 'start', 'howto', 'back', 'loading', 'safe', 'goal', 'cUp', 'cDown', 'cHold', 'cTop', 'tip1', 'tip2', 'tip3', 'say1', 'say2', 'say3', 'realize', 'done', 'doneSub', 'half', 'halfSub', 'fell', 'fellSub', 'levels', 'time', 'again', 'share', 'home', 'copied', 'shDone', 'shHalf', 'shFell', 'sound', 'next', 'cSide', 'tip4', 'tip5', 'tip6', 'cue', 'sneeze', 'all'];
+export const KEYS = ['title', 'start', 'howto', 'back', 'loading', 'safe', 'goal', 'cUp', 'cDown', 'cHold', 'cTop', 'tip1', 'tip2', 'tip3', 'say1', 'say2', 'say3', 'realize', 'done', 'doneSub', 'half', 'halfSub', 'fell', 'fellSub', 'levels', 'time', 'again', 'share', 'home', 'copied', 'shDone', 'shHalf', 'shFell', 'sound', 'next', 'cSide', 'tip4', 'tip5', 'tip6', 'cue', 'sneeze', 'all', 'daily', 'dailyDone', 'splash', 'tip7', 'tip8'];
 
 const L = {
 ja: ['日本語',
@@ -45,6 +45,11 @@ ja: ['日本語',
   'ハ……ハ……', // cue
   'ハックション！', // sneeze
   'すべての塔を完成させた！', // all
+  '今日の塔', // daily
+  '今日の挑戦はここまで。また明日！', // dailyDone
+  'わっ、水だ！', // splash
+  '水が飛んでくる塔もある。となりの肩へ移るか、しがみついてしのごう。濡れると、しばらくすべりやすい。', // tip7
+  '今日の塔は、世界中のみんなが同じ塔。挑戦できるのは1日1回。', // tip8
 ],
 en: ['English',
   'Human Tower', // title
@@ -89,6 +94,11 @@ en: ['English',
   'Ah… ah…', // cue
   'ACHOO!', // sneeze
   'You completed every tower!', // all
+  'Today’s tower', // daily
+  'That’s it for today. See you tomorrow!', // dailyDone
+  'Whoa, water!', // splash
+  'At some towers, water comes flying. Move to the next shoulders or cling on. Once wet, you slip for a while.', // tip7
+  'Everyone in the world gets the same tower today. One try per day.', // tip8
 ],
 es: ['Español',
   'Torre Humana', // title
@@ -133,6 +143,11 @@ es: ['Español',
   'Ah… ah…', // cue
   '¡ACHÍS!', // sneeze
   '¡Has completado todas las torres!', // all
+  'Torre de hoy', // daily
+  'Eso es todo por hoy. ¡Hasta mañana!', // dailyDone
+  '¡Agua!', // splash
+  'En algunas torres te lanzan agua. Pasa a los hombros de al lado o agárrate fuerte. Si te mojas, resbalas un rato.', // tip7
+  'Hoy todo el mundo tiene la misma torre. Un intento al día.', // tip8
 ],
 pt: ['Português',
   'Torre Humana', // title
@@ -177,6 +192,11 @@ pt: ['Português',
   'Ah… ah…', // cue
   'ATCHIM!', // sneeze
   'Você completou todas as torres!', // all
+  'Torre de hoje', // daily
+  'Por hoje é só. Até amanhã!', // dailyDone
+  'Água!', // splash
+  'Em algumas torres jogam água. Passe para os ombros ao lado ou agarre-se. Molhado, você escorrega por um tempo.', // tip7
+  'Hoje o mundo todo tem a mesma torre. Uma tentativa por dia.', // tip8
 ],
 de: ['Deutsch',
   'Menschenturm', // title
@@ -221,6 +241,11 @@ de: ['Deutsch',
   'Ha… ha…', // cue
   'HATSCHI!', // sneeze
   'Du hast alle Türme geschafft!', // all
+  'Turm des Tages', // daily
+  'Das war’s für heute. Bis morgen!', // dailyDone
+  'Achtung, Wasser!', // splash
+  'Bei manchen Türmen kommt Wasser geflogen. Wechsle zu den Schultern nebenan oder klammere dich fest. Wer nass ist, rutscht eine Weile.', // tip7
+  'Alle auf der Welt haben heute denselben Turm. Ein Versuch pro Tag.', // tip8
 ],
 fr: ['Français',
   'Tour Humaine', // title
@@ -265,6 +290,11 @@ fr: ['Français',
   'Ah… ah…', // cue
   'ATCHOUM !', // sneeze
   'Vous avez terminé toutes les tours !', // all
+  'Tour du jour', // daily
+  'C’est tout pour aujourd’hui. À demain !', // dailyDone
+  'Oh, de l’eau !', // splash
+  'À certaines tours, on lance de l’eau. Passez aux épaules d’à côté ou agrippez-vous. Une fois mouillé, ça glisse un moment.', // tip7
+  'Aujourd’hui, tout le monde a la même tour. Un essai par jour.', // tip8
 ],
 it: ['Italiano',
   'Torre Umana', // title
@@ -309,6 +339,11 @@ it: ['Italiano',
   'Ah… ah…', // cue
   'ETCIÙ!', // sneeze
   'Hai completato tutte le torri!', // all
+  'Torre di oggi', // daily
+  'Per oggi è tutto. A domani!', // dailyDone
+  'Oh, acqua!', // splash
+  'In alcune torri arriva dell’acqua. Passa alle spalle accanto o tieniti forte. Da bagnato si scivola per un po’.', // tip7
+  'Oggi tutto il mondo ha la stessa torre. Un tentativo al giorno.', // tip8
 ],
 ko: ['한국어',
   '인간 탑 오르기', // title
@@ -353,6 +388,11 @@ ko: ['한국어',
   '에… 에…', // cue
   '에취!', // sneeze
   '모든 탑을 완성했어요!', // all
+  '오늘의 탑', // daily
+  '오늘 도전은 여기까지. 내일 또 만나요!', // dailyDone
+  '앗, 물이다!', // splash
+  '물이 날아오는 탑도 있어요. 옆 사람 어깨로 옮기거나 꼭 매달리세요. 젖으면 한동안 미끄러워요.', // tip7
+  '오늘의 탑은 전 세계 모두에게 같은 탑이에요. 도전은 하루 한 번.', // tip8
 ],
 'zh-Hant': ['繁體中文',
   '攀登人塔', // title
@@ -397,6 +437,11 @@ ko: ['한국어',
   '哈……哈……', // cue
   '哈啾！', // sneeze
   '所有的塔都完成了！', // all
+  '今日之塔', // daily
+  '今天的挑戰到此為止。明天見！', // dailyDone
+  '哇，有水！', // splash
+  '有些塔會有水飛過來。移到旁邊的肩膀，或緊緊抱住。弄濕後會滑一陣子。', // tip7
+  '今日之塔全世界都一樣。每天只能挑戰一次。', // tip8
 ],
 id: ['Bahasa Indonesia',
   'Menara Manusia', // title
@@ -441,6 +486,11 @@ id: ['Bahasa Indonesia',
   'Ha… ha…', // cue
   'HACIH!', // sneeze
   'Semua menara selesai!', // all
+  'Menara hari ini', // daily
+  'Cukup untuk hari ini. Sampai besok!', // dailyDone
+  'Wah, air!', // splash
+  'Di beberapa menara, air akan disiramkan. Pindah ke bahu sebelah atau berpegangan erat. Kalau basah, licin untuk sementara.', // tip7
+  'Hari ini semua orang di dunia mendapat menara yang sama. Satu kali coba per hari.', // tip8
 ],
 ru: ['Русский',
   'Башня из людей', // title
@@ -485,6 +535,11 @@ ru: ['Русский',
   'А… а…', // cue
   'АПЧХИ!', // sneeze
   'Все башни построены!', // all
+  'Башня дня', // daily
+  'На сегодня всё. До завтра!', // dailyDone
+  'Ой, вода!', // splash
+  'У некоторых башен летит вода. Перейди на соседние плечи или держись крепче. Мокрые руки какое-то время скользят.', // tip7
+  'Сегодня у всех в мире одна и та же башня. Одна попытка в день.', // tip8
 ],
 vi: ['Tiếng Việt',
   'Tháp Người', // title
@@ -529,6 +584,11 @@ vi: ['Tiếng Việt',
   'Hắt… hắt…', // cue
   'HẮT XÌ!', // sneeze
   'Bạn đã hoàn thành mọi tòa tháp!', // all
+  'Tháp hôm nay', // daily
+  'Hôm nay đến đây thôi. Hẹn mai nhé!', // dailyDone
+  'Ôi, nước!', // splash
+  'Ở một số tháp, nước sẽ bay tới. Hãy sang vai bên cạnh hoặc bám thật chặt. Bị ướt thì sẽ trơn một lúc.', // tip7
+  'Hôm nay cả thế giới có cùng một tòa tháp. Mỗi ngày chỉ thử một lần.', // tip8
 ],
 tr: ['Türkçe',
   'İnsan Kulesi', // title
@@ -573,6 +633,11 @@ tr: ['Türkçe',
   'Ha… ha…', // cue
   'HAPŞU!', // sneeze
   'Bütün kuleleri tamamladın!', // all
+  'Bugünün kulesi', // daily
+  'Bugünlük bu kadar. Yarın görüşürüz!', // dailyDone
+  'Eyvah, su!', // splash
+  'Bazı kulelerde su atılır. Yandaki omuza geç ya da sıkı tutun. Islanınca bir süre kayarsın.', // tip7
+  'Bugün bütün dünya aynı kuleye tırmanıyor. Günde bir deneme.', // tip8
 ],
 th: ['ไทย',
   'หอคอยมนุษย์', // title
@@ -617,6 +682,11 @@ th: ['ไทย',
   'ฮะ… ฮะ…', // cue
   'ฮัดชิ้ว!', // sneeze
   'สร้างหอครบทุกหอแล้ว!', // all
+  'หอประจำวัน', // daily
+  'วันนี้พอแค่นี้ พรุ่งนี้เจอกันใหม่!', // dailyDone
+  'โอ๊ะ น้ำ!', // splash
+  'บางหอจะมีน้ำสาดมา ย้ายไปไหล่ข้าง ๆ หรือเกาะให้แน่น ถ้าเปียกจะลื่นไปสักพัก', // tip7
+  'วันนี้ทุกคนทั่วโลกได้หอเดียวกัน ลองได้วันละครั้ง', // tip8
 ],
 ar: ['العربية',
   'البرج البشري', // title
@@ -661,6 +731,11 @@ ar: ['العربية',
   'آه… آه…', // cue
   'عطسة!', // sneeze
   'أكملت كل الأبراج!', // all
+  'برج اليوم', // daily
+  'هذا كل شيء لليوم. إلى الغد!', // dailyDone
+  'ماء!', // splash
+  'في بعض الأبراج يُرشّ الماء. انتقل إلى الكتفين المجاورين أو تشبّث جيدًا. إذا ابتللت ستنزلق لبعض الوقت.', // tip7
+  'اليوم للجميع في العالم البرج نفسه. محاولة واحدة في اليوم.', // tip8
 ],
 hi: ['हिन्दी',
   'मानव मीनार', // title
@@ -705,6 +780,11 @@ hi: ['हिन्दी',
   'आ… आ…', // cue
   'आक्छी!', // sneeze
   'सारी मीनारें पूरी हो गईं!', // all
+  'आज की मीनार', // daily
+  'आज के लिए बस इतना ही। कल मिलते हैं!', // dailyDone
+  'अरे, पानी!', // splash
+  'कुछ मीनारों पर पानी फेंका जाता है। बगल के कंधों पर जाएँ या कसकर पकड़ें। भीगने पर थोड़ी देर फिसलन रहती है।', // tip7
+  'आज दुनिया भर में सबके लिए एक ही मीनार है। दिन में एक ही मौका।', // tip8
 ],
 bn: ['বাংলা',
   'মানব মিনার', // title
@@ -749,6 +829,11 @@ bn: ['বাংলা',
   'হ্যাঁ… হ্যাঁ…', // cue
   'হ্যাঁচ্চো!', // sneeze
   'সব মিনার সম্পূর্ণ!', // all
+  'আজকের মিনার', // daily
+  'আজ এ পর্যন্তই। কাল দেখা হবে!', // dailyDone
+  'আরে, পানি!', // splash
+  'কিছু মিনারে পানি ছুটে আসে। পাশের কাঁধে যান বা শক্ত করে ধরে থাকুন। ভিজলে কিছুক্ষণ পিছল থাকে।', // tip7
+  'আজ সারা বিশ্বে সবার জন্য একই মিনার। দিনে একবার চেষ্টা।', // tip8
 ],
 ur: ['اردو',
   'انسانی مینار', // title
@@ -793,6 +878,11 @@ ur: ['اردو',
   'آ… آ…', // cue
   'آچھی!', // sneeze
   'تمام مینار مکمل ہو گئے!', // all
+  'آج کا مینار', // daily
+  'آج کے لیے بس اتنا ہی۔ کل ملیں گے!', // dailyDone
+  'ارے، پانی!', // splash
+  'کچھ میناروں پر پانی پھینکا جاتا ہے۔ ساتھ والے کندھوں پر جائیں یا مضبوطی سے پکڑیں۔ بھیگنے پر کچھ دیر پھسلن رہتی ہے۔', // tip7
+  'آج دنیا بھر میں سب کے لیے ایک ہی مینار ہے۔ دن میں ایک ہی موقع۔', // tip8
 ],
 sw: ['Kiswahili',
   'Mnara wa Watu', // title
@@ -837,6 +927,11 @@ sw: ['Kiswahili',
   'Ha… ha…', // cue
   'CHAFYA!', // sneeze
   'Umekamilisha minara yote!', // all
+  'Mnara wa leo', // daily
+  'Yatosha kwa leo. Tuonane kesho!', // dailyDone
+  'Lo, maji!', // splash
+  'Kwenye baadhi ya minara, maji hurushwa. Hamia mabega ya pembeni au shikilia kwa nguvu. Ukilowa, utateleza kwa muda.', // tip7
+  'Leo dunia nzima ina mnara uleule. Jaribio moja kwa siku.', // tip8
 ],
 ta: ['தமிழ்',
   'மனிதக் கோபுரம்', // title
@@ -881,6 +976,11 @@ ta: ['தமிழ்',
   'ஆ… ஆ…', // cue
   'அச்சூ!', // sneeze
   'எல்லாக் கோபுரங்களும் முடிந்தன!', // all
+  'இன்றைய கோபுரம்', // daily
+  'இன்றைக்கு இவ்வளவுதான். நாளை சந்திப்போம்!', // dailyDone
+  'ஆ, தண்ணீர்!', // splash
+  'சில கோபுரங்களில் தண்ணீர் பாயும். பக்கத்துத் தோளுக்கு மாறு அல்லது இறுகப் பிடி. நனைந்தால் சிறிது நேரம் வழுக்கும்.', // tip7
+  'இன்று உலகம் முழுவதும் ஒரே கோபுரம். ஒரு நாளுக்கு ஒரு முயற்சி.', // tip8
 ],
 };
 export const LANGS = Object.keys(L);
