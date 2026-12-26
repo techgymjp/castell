@@ -36,3 +36,9 @@ test('どこまでも：必ず終わりが来て、仲間が多いほど高く�
 test('どこまでも：もう一度始めても、塔の並びは同じ', () => { const s = new Sim(endlessTower(3)), up = () => { for (let i = 1; i < 30; i++) { s.pos = i; s.grow(); } return JSON.stringify(s.tower.who); }; const a = up(); s.reset(); assert.equal(s.tower.who.length, 8); assert.equal(up(), a); });
 test('どこまでも：10段ごとに、疲れが軽くなる', () => { const s = new Sim(endlessTower()); s.pos = s.best = 9; s.tired = .3; s.grow(); s.up(); while (s.move) s.step(); assert.ok(s.events.some(e => e.type === 'mile')); assert.ok(s.tired < .25); });
 test('仲間は、決まった順に1人ずつ増える', () => { assert.deepEqual(mateCount(0), { base: 0, fish: 0, baker: 0, twins: 0 }); assert.deepEqual(mateCount(5), { base: 2, fish: 1, baker: 1, twins: 1 }); assert.deepEqual(mateCount(16), { base: 4, fish: 4, baker: 4, twins: 4 }); });
+test('組み直し：崩れた場所から続けられ、落ち着いて動けば降りきれる', () => {
+  for (const tower of [...TOWERS, endlessTower(4)]) for (const raised of [false, true]) {
+    if (raised && tower.endless) continue; const s = new Sim(tower); s.pos = s.best = Math.min(3, tower.levels - 1); s.grow(); s.raised = raised; s.cue = [1, 0]; s.sneezed = 2; s.tired = .9; s.sway = 2; s.step(); assert.equal(s.state, 'fallen'); const at = [s.pos, s.lane, s.raised];
+    assert.ok(s.redo()); assert.deepEqual([s.pos, s.lane, s.raised], at); assert.equal(s.redo(), false); for (let i = 0; i < 60; i++) s.step(); assert.equal(s.state, 'play'); assert.ok(raised ? s.down() : s.up()); while (s.move) s.step(); assert.equal(s.state, 'play');
+  }
+});

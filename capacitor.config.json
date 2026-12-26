@@ -1,0 +1,8 @@
+{
+  "appId": "jp.techgym.castell",
+  "appName": "人間タワー",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#5a2f4f"
+  }
+}

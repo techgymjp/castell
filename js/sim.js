@@ -91,6 +91,14 @@ export class Sim {
     }
     if (this.sway >= this.limit || this.tired >= 1) { this.state = 'fallen'; this.emit('fall', { raised: this.raised }); }
   }
+  // 組み直し：崩れる直前にいた場所へ戻り、塔をいったん落ち着かせる
+  redo() {
+    if (this.state !== 'fallen') return false; const T = this.T;
+    Object.assign(this, { state: 'play', sway: T.swayRest, kick: 0, move: null, holding: false, raiseT: 0, summitLeft: 0, wet: 0, splash: null, waterAt: this.time + T.waterFirst, tired: Math.min(this.tired, T.redoTired), events: [] });
+    this.load = this.load.map(r => r.map(x => Math.min(x, T.redoLoad)));
+    if (this.cue) { this.cue = false; this.sneezed++; }
+    return true;
+  }
   // 水：いまいる列をねらって飛んでくる。前ぶれの間に、となりへ移るか、しがみつけばよい
   water(cling) {
     const T = this.T; this.wet = Math.max(0, this.wet - 1 / 60);

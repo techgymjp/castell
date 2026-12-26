@@ -25,6 +25,7 @@
 <div id="hint" aria-hidden="true"></div>
 
 <button id="sound" class="round" type="button"></button>
+<button id="stop" class="round" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="14" y="4.5" width="4.5" height="15" rx="1.5"/></svg></button>
 
 <section id="loading" class="screen">
   <p class="safe" data-t="safe"></p>
@@ -51,6 +52,7 @@
     <ul id="controls"></ul>
     <p data-t="tip1"></p><p data-t="tip2"></p><p data-t="tip3"></p><p data-t="tip4"></p><p data-t="tip5"></p><p data-t="tip6"></p><p data-t="tip7"></p><p data-t="tip8"></p><p data-t="tip9"></p><p data-t="tip10"></p>
     <p class="safe" data-t="safe"></p>
+    <p id="about" hidden><a id="privacy" target="_blank" rel="noopener" data-t="privacy"></a><button id="adSet" type="button" data-t="adSet" hidden></button><small id="ver" dir="ltr"></small></p>
     </div>
     <button class="main" id="closeHow" type="button" data-t="back"></button>
   </div>
@@ -66,10 +68,18 @@
   </div>
 </section>
 
+<section id="pause" class="screen">
+  <div class="card"><h2 data-t="pause"></h2><button class="main" id="resume" type="button" data-t="resume"></button><button id="quit" type="button" data-t="home"></button></div>
+</section>
+
+<section id="offer" class="screen">
+  <div class="card"><h2 data-t="offer"></h2><button class="main" id="watch" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span data-t="watch"></span></button><button id="giveUp" type="button" data-t="giveUp"></button><div class="bar"><i id="offerBar"></i></div></div>
+</section>
+
 <section id="result" class="screen">
   <div id="photo" hidden></div>
   <div class="card">
-    <h2 id="rTitle"></h2><p id="rSub"></p><p id="joined" hidden></p>
+    <h2 id="rTitle"></h2><p id="rSub"></p><p id="joined" hidden></p><p id="redone" hidden></p>
     <dl><div><dt data-t="levels"></dt><dd id="rLevels"></dd></div><div><dt id="rTimeL"></dt><dd id="rTime"></dd></div></dl>
     <button class="main" id="next" type="button" data-t="next"></button>
     <button id="again" type="button" data-t="again"></button>

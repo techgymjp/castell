@@ -48,6 +48,8 @@ export class View {
     }
   }
   reset(sim) { this.setTower(sim); this.fall = null; this.joyGoal = 0; this.sinceRaise = 0; this.sinceDone = 0; this.snap = true; this.laneA = 0; this.climber.pose.exK = 1; this.pop = 0; this.jet = null; this.shot = false; this.photo = null; this.crowdJoy = -1; this.world.pot(sim.tower.pot ? this.TOP + 1.43 : 0); }
+  // 組み直し：崩れた塔を、崩れる直前の形に戻す
+  redo(sim) { this.fall = null; this.jet = null; this.snap = true; this.laneA = this.camLane = sim.lane * THIRD; if (sim.raised) this.sinceRaise = Math.max(this.sinceRaise, 3.5); if (this.endless) { this.shot = false; this.photo = null; } for (const p of this.tower) { p.fall = null; p.y0 = undefined; p.sneeze = 0; } this.climber.fall = null; this.crowdJoy = -1; this.pop = .7; }
   resize() { const w = innerWidth, h = innerHeight; this.renderer.setPixelRatio(this.dpr); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.wide = clamp((w / h - .5) / 1.1); }
   // 重い端末：画素数 → 影 の順に軽くする
   lower() { if (this.dpr > .8) { this.dpr = Math.max(.8, this.dpr * .82); this.resize(); } else if (this.world.sun.castShadow) this.world.sun.castShadow = false; }

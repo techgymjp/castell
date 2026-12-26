@@ -1,5 +1,5 @@
 // 20言語。1つ目は言語の名前、そのあとの並び順は KEYS と同じ。{n}=段 {t}=時間、| は言い回しの区切り。
-export const KEYS = ['title', 'start', 'howto', 'back', 'loading', 'safe', 'goal', 'cUp', 'cDown', 'cHold', 'cTop', 'tip1', 'tip2', 'tip3', 'say1', 'say2', 'say3', 'realize', 'done', 'doneSub', 'half', 'halfSub', 'fell', 'fellSub', 'levels', 'time', 'again', 'share', 'home', 'copied', 'shDone', 'shHalf', 'shFell', 'sound', 'next', 'cSide', 'tip4', 'tip5', 'tip6', 'cue', 'sneeze', 'all', 'daily', 'dailyDone', 'splash', 'tip7', 'tip8', 'endless', 'record', 'best', 'shEnd', 'tip9', 'mates', 'newMate', 'mBase', 'mFish', 'mBaker', 'mTwins', 'tip10'];
+export const KEYS = ['title', 'start', 'howto', 'back', 'loading', 'safe', 'goal', 'cUp', 'cDown', 'cHold', 'cTop', 'tip1', 'tip2', 'tip3', 'say1', 'say2', 'say3', 'realize', 'done', 'doneSub', 'half', 'halfSub', 'fell', 'fellSub', 'levels', 'time', 'again', 'share', 'home', 'copied', 'shDone', 'shHalf', 'shFell', 'sound', 'next', 'cSide', 'tip4', 'tip5', 'tip6', 'cue', 'sneeze', 'all', 'daily', 'dailyDone', 'splash', 'tip7', 'tip8', 'endless', 'record', 'best', 'shEnd', 'tip9', 'mates', 'newMate', 'mBase', 'mFish', 'mBaker', 'mTwins', 'tip10', 'pause', 'resume', 'offer', 'watch', 'giveUp', 'redo', 'privacy', 'adSet'];
 
 const L = {
 ja: ['日本語',
@@ -62,6 +62,14 @@ ja: ['日本語',
   'パン屋', // mBaker
   '双子', // mTwins
   '塔を完成させるたびに、仲間が1人加わる。仲間が増えるほど、土台がにぎやかになり、「どこまでも」でもっと高く登れる。', // tip10
+  'ひと休み', // pause
+  'つづける', // resume
+  'もう一度、組み直す？', // offer
+  '広告を見て、崩れる前に戻る', // watch
+  'このまま終わる', // giveUp
+  '組み直し {n}回', // redo
+  'プライバシーポリシー', // privacy
+  '広告の設定', // adSet
 ],
 en: ['English',
   'Human Tower', // title
@@ -123,6 +131,14 @@ en: ['English',
   'Baker', // mBaker
   'Twins', // mTwins
   'Each time you complete a tower, a friend joins. The more friends you have, the livelier the base and the higher you can climb in Endless.', // tip10
+  'Paused', // pause
+  'Continue', // resume
+  'Rebuild the tower?', // offer
+  'Watch an ad to go back before the fall', // watch
+  'End here', // giveUp
+  'Rebuilds: {n}', // redo
+  'Privacy policy', // privacy
+  'Ad settings', // adSet
 ],
 es: ['Español',
   'Torre Humana', // title
@@ -184,6 +200,14 @@ es: ['Español',
   'Panadero', // mBaker
   'Gemelos', // mTwins
   'Cada vez que completas una torre, alguien se une. Cuanta más gente, más animada la base y más alto llegas en Sin fin.', // tip10
+  'En pausa', // pause
+  'Continuar', // resume
+  '¿Levantar otra vez la torre?', // offer
+  'Ver un anuncio y volver a antes de la caída', // watch
+  'Terminar aquí', // giveUp
+  'Reconstrucciones: {n}', // redo
+  'Política de privacidad', // privacy
+  'Ajustes de anuncios', // adSet
 ],
 pt: ['Português',
   'Torre Humana', // title
@@ -245,6 +269,14 @@ pt: ['Português',
   'Padeiro', // mBaker
   'Gêmeos', // mTwins
   'A cada torre completa, um amigo se junta. Com mais amigos, a base fica mais animada e você sobe mais alto no Sem fim.', // tip10
+  'Em pausa', // pause
+  'Continuar', // resume
+  'Reerguer a torre?', // offer
+  'Ver um anúncio e voltar para antes da queda', // watch
+  'Terminar aqui', // giveUp
+  'Reconstruções: {n}', // redo
+  'Política de privacidade', // privacy
+  'Configurações de anúncios', // adSet
 ],
 de: ['Deutsch',
   'Menschenturm', // title
@@ -306,6 +338,14 @@ de: ['Deutsch',
   'Bäcker', // mBaker
   'Zwillinge', // mTwins
   'Für jeden geschafften Turm kommt jemand dazu. Je mehr Freunde, desto mehr los ist unten und desto höher kommst du im Modus Endlos.', // tip10
+  'Pause', // pause
+  'Weiter', // resume
+  'Den Turm neu aufbauen?', // offer
+  'Werbung ansehen und vor den Einsturz zurückkehren', // watch
+  'Hier beenden', // giveUp
+  'Neu aufgebaut: {n}', // redo
+  'Datenschutz', // privacy
+  'Werbeeinstellungen', // adSet
 ],
 fr: ['Français',
   'Tour Humaine', // title
@@ -367,6 +407,14 @@ fr: ['Français',
   'Boulanger', // mBaker
   'Jumeaux', // mTwins
   'À chaque tour terminée, un ami vous rejoint. Plus vous avez d’amis, plus la base est animée et plus vous montez haut en mode Sans fin.', // tip10
+  'Pause', // pause
+  'Continuer', // resume
+  'Remonter la tour ?', // offer
+  'Regarder une pub et revenir avant la chute', // watch
+  'Terminer ici', // giveUp
+  'Tours remontées : {n}', // redo
+  'Confidentialité', // privacy
+  'Réglages des pubs', // adSet
 ],
 it: ['Italiano',
   'Torre Umana', // title
@@ -428,6 +476,14 @@ it: ['Italiano',
   'Fornaio', // mBaker
   'Gemelli', // mTwins
   'Per ogni torre completata si unisce un amico. Più amici hai, più la base è vivace e più in alto arrivi in Senza fine.', // tip10
+  'In pausa', // pause
+  'Continua', // resume
+  'Ricostruire la torre?', // offer
+  'Guarda una pubblicità e torna a prima del crollo', // watch
+  'Finisci qui', // giveUp
+  'Ricostruzioni: {n}', // redo
+  'Informativa sulla privacy', // privacy
+  'Impostazioni annunci', // adSet
 ],
 ko: ['한국어',
   '인간 탑 오르기', // title
@@ -489,6 +545,14 @@ ko: ['한국어',
   '제빵사', // mBaker
   '쌍둥이', // mTwins
   '탑을 완성할 때마다 동료가 한 명 늘어요. 동료가 많을수록 바닥이 북적이고 「끝없이」에서 더 높이 오를 수 있어요.', // tip10
+  '잠시 휴식', // pause
+  '계속하기', // resume
+  '탑을 다시 쌓을까요?', // offer
+  '광고를 보고 무너지기 전으로 돌아가기', // watch
+  '여기서 끝내기', // giveUp
+  '다시 쌓기 {n}회', // redo
+  '개인정보처리방침', // privacy
+  '광고 설정', // adSet
 ],
 'zh-Hant': ['繁體中文',
   '攀登人塔', // title
@@ -550,6 +614,14 @@ ko: ['한국어',
   '麵包師傅', // mBaker
   '雙胞胎', // mTwins
   '每完成一座塔，就有一位夥伴加入。夥伴越多，底座越熱鬧，在「無限攀登」也能爬得越高。', // tip10
+  '暫停', // pause
+  '繼續', // resume
+  '要重新疊好塔嗎？', // offer
+  '看廣告，回到倒塌之前', // watch
+  '到此結束', // giveUp
+  '重新疊塔 {n} 次', // redo
+  '隱私權政策', // privacy
+  '廣告設定', // adSet
 ],
 id: ['Bahasa Indonesia',
   'Menara Manusia', // title
@@ -611,6 +683,14 @@ id: ['Bahasa Indonesia',
   'Tukang roti', // mBaker
   'Si kembar', // mTwins
   'Setiap menara yang selesai menambah satu teman. Makin banyak teman, makin ramai bagian bawah dan makin tinggi kamu bisa naik di Tanpa akhir.', // tip10
+  'Jeda', // pause
+  'Lanjutkan', // resume
+  'Susun menara lagi?', // offer
+  'Tonton iklan untuk kembali ke sebelum runtuh', // watch
+  'Akhiri di sini', // giveUp
+  'Susun ulang: {n}', // redo
+  'Kebijakan privasi', // privacy
+  'Setelan iklan', // adSet
 ],
 ru: ['Русский',
   'Башня из людей', // title
@@ -672,6 +752,14 @@ ru: ['Русский',
   'Пекарь', // mBaker
   'Близнецы', // mTwins
   'За каждую пройденную башню приходит новый друг. Чем больше друзей, тем многолюднее внизу и тем выше заберёшься в режиме «Без конца».', // tip10
+  'Пауза', // pause
+  'Продолжить', // resume
+  'Собрать башню заново?', // offer
+  'Посмотреть рекламу и вернуться к моменту до падения', // watch
+  'Закончить', // giveUp
+  'Собрано заново: {n}', // redo
+  'Конфиденциальность', // privacy
+  'Настройки рекламы', // adSet
 ],
 vi: ['Tiếng Việt',
   'Tháp Người', // title
@@ -733,6 +821,14 @@ vi: ['Tiếng Việt',
   'Thợ bánh', // mBaker
   'Song sinh', // mTwins
   'Mỗi lần hoàn thành một tháp, một người bạn sẽ tham gia. Càng nhiều bạn, chân tháp càng đông vui và bạn càng leo cao hơn ở Vô tận.', // tip10
+  'Tạm dừng', // pause
+  'Tiếp tục', // resume
+  'Dựng lại tháp?', // offer
+  'Xem quảng cáo để quay lại trước khi đổ', // watch
+  'Kết thúc tại đây', // giveUp
+  'Số lần dựng lại: {n}', // redo
+  'Chính sách quyền riêng tư', // privacy
+  'Cài đặt quảng cáo', // adSet
 ],
 tr: ['Türkçe',
   'İnsan Kulesi', // title
@@ -794,6 +890,14 @@ tr: ['Türkçe',
   'Fırıncı', // mBaker
   'İkizler', // mTwins
   'Her tamamlanan kulede bir dost katılır. Dostların arttıkça taban şenlenir ve Sonsuz modunda daha yükseğe çıkarsın.', // tip10
+  'Duraklatıldı', // pause
+  'Devam et', // resume
+  'Kule yeniden kurulsun mu?', // offer
+  'Reklam izle, yıkılmadan öncesine dön', // watch
+  'Burada bitir', // giveUp
+  'Yeniden kurma: {n}', // redo
+  'Gizlilik politikası', // privacy
+  'Reklam ayarları', // adSet
 ],
 th: ['ไทย',
   'หอคอยมนุษย์', // title
@@ -855,6 +959,14 @@ th: ['ไทย',
   'คนทำขนมปัง', // mBaker
   'ฝาแฝด', // mTwins
   'ทุกครั้งที่ทำหอสำเร็จ จะมีเพื่อนมาเพิ่มหนึ่งคน ยิ่งเพื่อนมาก ฐานยิ่งคึกคัก และปีนได้สูงขึ้นในโหมดไม่มีที่สิ้นสุด', // tip10
+  'พักก่อน', // pause
+  'เล่นต่อ', // resume
+  'ตั้งหอคอยใหม่ไหม', // offer
+  'ดูโฆษณาเพื่อย้อนกลับไปก่อนหอคอยล้ม', // watch
+  'จบแค่นี้', // giveUp
+  'ตั้งใหม่ {n} ครั้ง', // redo
+  'นโยบายความเป็นส่วนตัว', // privacy
+  'ตั้งค่าโฆษณา', // adSet
 ],
 ar: ['العربية',
   'البرج البشري', // title
@@ -916,6 +1028,14 @@ ar: ['العربية',
   'الخباز', // mBaker
   'التوأمان', // mTwins
   'كلما أكملت برجًا انضم إليك صديق. كلما زاد الأصدقاء ازدحمت القاعدة وصعدت أعلى في «بلا نهاية».', // tip10
+  'استراحة', // pause
+  'متابعة', // resume
+  'هل نعيد بناء البرج؟', // offer
+  'شاهد إعلانًا للعودة إلى ما قبل السقوط', // watch
+  'إنهاء هنا', // giveUp
+  'مرات إعادة البناء: {n}', // redo
+  'سياسة الخصوصية', // privacy
+  'إعدادات الإعلانات', // adSet
 ],
 hi: ['हिन्दी',
   'मानव मीनार', // title
@@ -977,6 +1097,14 @@ hi: ['हिन्दी',
   'बेकर', // mBaker
   'जुड़वाँ', // mTwins
   'हर पूरी मीनार पर एक साथी जुड़ता है। जितने ज़्यादा साथी, उतनी रौनक नीचे और उतनी ऊँची चढ़ाई अंतहीन में।', // tip10
+  'रुका हुआ', // pause
+  'जारी रखें', // resume
+  'मीनार फिर से बनाएँ?', // offer
+  'विज्ञापन देखकर गिरने से पहले पर लौटें', // watch
+  'यहीं समाप्त करें', // giveUp
+  'फिर से बनाई: {n}', // redo
+  'गोपनीयता नीति', // privacy
+  'विज्ञापन सेटिंग', // adSet
 ],
 bn: ['বাংলা',
   'মানব মিনার', // title
@@ -1038,6 +1166,14 @@ bn: ['বাংলা',
   'রুটিওয়ালা', // mBaker
   'যমজ', // mTwins
   'প্রতিটি মিনার শেষ করলে একজন সঙ্গী যোগ দেয়। সঙ্গী যত বেশি, নিচে তত জমজমাট, আর অন্তহীনে তত উঁচুতে ওঠা যায়।', // tip10
+  'বিরতি', // pause
+  'চালিয়ে যান', // resume
+  'মিনারটি আবার গড়বেন?', // offer
+  'বিজ্ঞাপন দেখে ভেঙে পড়ার আগে ফিরে যান', // watch
+  'এখানেই শেষ', // giveUp
+  'আবার গড়া: {n} বার', // redo
+  'গোপনীয়তা নীতি', // privacy
+  'বিজ্ঞাপন সেটিংস', // adSet
 ],
 ur: ['اردو',
   'انسانی مینار', // title
@@ -1099,6 +1235,14 @@ ur: ['اردو',
   'نانبائی', // mBaker
   'جڑواں', // mTwins
   'ہر مکمل مینار پر ایک ساتھی شامل ہوتا ہے۔ جتنے زیادہ ساتھی، نیچے اتنی رونق اور لامتناہی میں اتنی ہی اونچی چڑھائی۔', // tip10
+  'وقفہ', // pause
+  'جاری رکھیں', // resume
+  'مینار دوبارہ بنائیں؟', // offer
+  'اشتہار دیکھ کر گرنے سے پہلے پر واپس جائیں', // watch
+  'یہیں ختم کریں', // giveUp
+  'دوبارہ بنایا: {n}', // redo
+  'رازداری کی پالیسی', // privacy
+  'اشتہار کی ترتیبات', // adSet
 ],
 sw: ['Kiswahili',
   'Mnara wa Watu', // title
@@ -1160,6 +1304,14 @@ sw: ['Kiswahili',
   'Mwokaji', // mBaker
   'Mapacha', // mTwins
   'Kila ukikamilisha mnara, rafiki mmoja hujiunga. Marafiki wakiongezeka, chini huchangamka na utapanda juu zaidi katika Bila mwisho.', // tip10
+  'Mapumziko', // pause
+  'Endelea', // resume
+  'Ujenge mnara tena?', // offer
+  'Tazama tangazo urudi kabla ya kuanguka', // watch
+  'Maliza hapa', // giveUp
+  'Kujenga tena: {n}', // redo
+  'Sera ya faragha', // privacy
+  'Mipangilio ya matangazo', // adSet
 ],
 ta: ['தமிழ்',
   'மனிதக் கோபுரம்', // title
@@ -1221,6 +1373,14 @@ ta: ['தமிழ்',
   'ரொட்டிக்காரர்', // mBaker
   'இரட்டையர்', // mTwins
   'ஒவ்வொரு கோபுரத்தை முடிக்கும்போதும் ஒரு நண்பர் சேர்வார். நண்பர்கள் கூடக் கூட அடித்தளம் களைகட்டும்; முடிவில்லா ஆட்டத்தில் இன்னும் உயரம் ஏறலாம்.', // tip10
+  'இடைநிறுத்தம்', // pause
+  'தொடர்க', // resume
+  'கோபுரத்தை மீண்டும் அமைக்கவா?', // offer
+  'விளம்பரம் பார்த்து, சரிவதற்கு முன் திரும்புங்கள்', // watch
+  'இங்கேயே முடி', // giveUp
+  'மீண்டும் அமைத்தது: {n}', // redo
+  'தனியுரிமைக் கொள்கை', // privacy
+  'விளம்பர அமைப்புகள்', // adSet
 ],
 };
 export const LANGS = Object.keys(L);

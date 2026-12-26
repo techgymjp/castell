@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Human Tower</string>
+    <string name="title_activity_main">Human Tower</string>
+    <string name="package_name" translatable="false">jp.techgym.castell</string>
+    <string name="custom_url_scheme" translatable="false">jp.techgym.castell</string>
+    <!-- AdMob のアプリ ID。いまは Google 公式のテスト用。本番の ID が届いたら差し替える -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

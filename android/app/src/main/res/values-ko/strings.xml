@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">인간 탑 오르기</string>
+    <string name="title_activity_main">인간 탑 오르기</string>
+</resources>
