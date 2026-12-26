@@ -40,6 +40,7 @@ export function buildWorld(scene, tex, { lite }) {
   for (let side = 0; side < 4; side++) for (let i = 0; i < 5; i++) {
     const h = 7.4 + rnd() * 3.2, floors = h > 9 ? 3 : 2, k = side * 5 + i, c = tint[(k * 3 + side) % 7], M = new THREE.Matrix4().makeRotationY(side * Math.PI / 2).multiply(new THREE.Matrix4().makeTranslation((i - 2) * WD, 0, -D - rnd() * .35)), s = shut[(k * 5 + 1) % 4], g0 = 2.75, fh = (h - g0 - .5) / floors;
     W.add(M, 0, h / 2, -2, WD, h, 4, c, 'y-z-'); T.add(M, 0, .28, .05, WD, .56, .12, stone, 'z-y-'); T.add(M, 0, g0, .07, WD, .16, .2, stone, 'z-'); T.add(M, 0, h - .06, .2, WD + .1, .2, .5, stone, 'z-'); T.add(M, 0, h - .24, .1, WD, .12, .26, stone, 'z-');
+    RF.quad(M, [WD / 2, h, -4.3], [-WD / 2, h, -4.3], [-WD / 2, h + 1.25, -2.2], [WD / 2, h + 1.25, -2.2], col('#ffffff'), [[0, 0], [2, 0], [2, .9], [0, .9]]);
     RF.quad(M, [-WD / 2 - .12, h, .52], [WD / 2 + .12, h, .52], [WD / 2 + .12, h + 1.25, -2.2], [-WD / 2 - .12, h + 1.25, -2.2], col('#ffffff'), [[0, 0], [2, 0], [2, 1.1], [0, 1.1]]);
     for (let x = -1; x <= 1; x++) {
       const X = x * 1.95;
@@ -62,6 +63,15 @@ export function buildWorld(scene, tex, { lite }) {
   // 街灯
   for (const [x, z] of [[-8, -8], [8, -8], [-8, 8], [8, 8]]) { const M = new THREE.Matrix4().makeTranslation(x, 0, z); T.add(M, 0, 1.6, 0, .09, 3.2, .09, iron); T.add(M, 0, .15, 0, .3, .3, .3, iron); T.add(M, 0, 3.55, 0, .3, .06, .3, iron); GL.add(M, 0, 3.36, 0, .2, .34, .2, warm); }
   scene.add(W.mesh(new THREE.MeshStandardMaterial({ map: tex.wall, roughness: .95 })), T.mesh(new THREE.MeshStandardMaterial({ roughness: .85, side: THREE.DoubleSide })), RF.mesh(new THREE.MeshStandardMaterial({ map: tex.roof, roughness: .9, side: THREE.DoubleSide })), GL.mesh(new THREE.MeshStandardMaterial({ roughness: .25, metalness: .1 })));
+
+  // 広場の外の街：高く登った時だけ見える
+  const town = new THREE.Group(), C = lite ? 110 : 220, hb = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ map: tex.wall, roughness: .95 }), C), rg = new THREE.BufferGeometry();
+  rg.setAttribute('position', new THREE.Float32BufferAttribute([-.53, 0, .53, .53, 0, .53, .53, 1, 0, -.53, 1, 0, .53, 0, -.53, -.53, 0, -.53, -.53, 1, 0, .53, 1, 0], 3)); rg.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1.5, 0, 1.5, 1, 0, 1, 0, 0, 1.5, 0, 1.5, 1, 0, 1], 2)); rg.setIndex([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]); rg.computeVertexNormals();
+  const hr = new THREE.InstancedMesh(rg, new THREE.MeshStandardMaterial({ map: tex.roof, roughness: .9, side: THREE.DoubleSide }), C), O = new THREE.Object3D();
+  for (let i = 0; i < C; i++) { let x, z; const a = i * 2.39996, r = 25 + 52 * Math.sqrt(i / C); x = Math.round(Math.sin(a) * r / 7) * 7; z = Math.round(Math.cos(a) * r / 7) * 7; if (Math.max(Math.abs(x), Math.abs(z)) < 21) { x *= 1.7; z *= 1.7; } const h = 5 + rnd() * 5, wx = 5.2 + rnd() * 1.6; O.rotation.set(0, i % 2 ? Math.PI / 2 : 0, 0); O.position.set(x, h / 2, z); O.scale.set(wx, h, 5.6); O.updateMatrix(); hb.setMatrixAt(i, O.matrix); hb.setColorAt(i, tint[i % 7]); O.position.y = h; O.scale.set(wx, 1.5, 5.6); O.updateMatrix(); hr.setMatrixAt(i, O.matrix); }
+  const land = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: '#a98f70', roughness: 1 })); land.rotation.x = -Math.PI / 2; land.position.y = -.06; hb.frustumCulled = hr.frustumCulled = false; town.add(hb, hr, land); town.visible = false; scene.add(town);
+  // 高さに合わせて、空と日ざしの範囲を動かす
+  const lift = y => { const k = Math.max(0, y - 6); sky.position.y = k; sun.position.y = 9.5 + k; sun.target.position.y = 2 + k; };
 
   // 旗かざり
   const v = [], vc = [], cols = ['#b8503c', '#e9dcc0', '#3f7f7a', '#c99a3c', '#8a4a58'].map(col);
@@ -95,5 +105,5 @@ export function buildWorld(scene, tex, { lite }) {
   // 水の滴
   const DN = lite ? 120 : 220, dropM = new THREE.InstancedMesh(new THREE.SphereGeometry(.017, 6, 4), new THREE.MeshStandardMaterial({ color: '#bfe2f2', roughness: .08, metalness: .1, emissive: '#3f7f9c', emissiveIntensity: .35, transparent: true, opacity: .8 }), DN); dropM.frustumCulled = false; dropM.visible = false; scene.add(dropM);
   const drops = f => { dropM.visible = !!f; if (!f) return; o.rotation.set(0, 0, 0); for (let i = 0; i < DN; i++) { const s = f(i, DN, o.position); o.scale.setScalar(s ? s * (.6 + (i % 5) * .22) : 0); o.updateMatrix(); dropM.setMatrixAt(i, o.matrix); } o.scale.setScalar(1); dropM.instanceMatrix.needsUpdate = true; };
-  return { pot, breakPot, drops, burst, confetti: (t, dt) => { flyChips(dt); confetti(t, dt); }, sun, rnd };
+  return { town: v => { town.visible = v; }, lift, pot, breakPot, drops, burst, confetti: (t, dt) => { flyChips(dt); confetti(t, dt); }, sun, rnd };
 }

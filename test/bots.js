@@ -4,7 +4,7 @@ import { TOWERS } from '../js/towers.js';
 // pick: 元気な人の肩へ移る / dodge: くしゃみの前ぶれで、しがみつく
 export function play({ tower = 0, shape = TOWERS[tower], moveAt = 1, react = 0.25, patience = 99, cling = false, pick = false, dodge = false, tuning } = {}) {
   const s = new Sim(shape, tuning); let wait = 0, ready = 0, topAt = null, topTired = 0, sides = 0, moved = false; const peak = { up: 0, down: 0 };
-  while (s.state === 'play' && s.time < 240) {
+  while (s.state === 'play' && s.time < 600) {
     if (!s.busy) {
       const hold = dodge && (s.cue || s.splash) && s.pos > 0; wait += STEP; ready = !hold && (s.sway <= moveAt || wait > patience) ? ready + STEP : 0; s.holding = hold || (cling && ready === 0);
       if (ready >= react) {
@@ -19,5 +19,5 @@ export function play({ tower = 0, shape = TOWERS[tower], moveAt = 1, react = 0.2
     }
     s.step(); const k = s.raised ? 'down' : 'up'; peak[k] = Math.max(peak[k], s.sway);
   }
-  return { state: s.state, raised: s.raised, pos: s.pos, time: s.time, topAt, topTired, tired: s.tired, peak, sides };
+  return { state: s.state, raised: s.raised, pos: s.pos, best: s.best, time: s.time, topAt, topTired, tired: s.tired, peak, sides };
 }

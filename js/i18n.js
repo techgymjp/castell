@@ -1,5 +1,5 @@
 // 20言語。1つ目は言語の名前、そのあとの並び順は KEYS と同じ。{n}=段 {t}=時間、| は言い回しの区切り。
-export const KEYS = ['title', 'start', 'howto', 'back', 'loading', 'safe', 'goal', 'cUp', 'cDown', 'cHold', 'cTop', 'tip1', 'tip2', 'tip3', 'say1', 'say2', 'say3', 'realize', 'done', 'doneSub', 'half', 'halfSub', 'fell', 'fellSub', 'levels', 'time', 'again', 'share', 'home', 'copied', 'shDone', 'shHalf', 'shFell', 'sound', 'next', 'cSide', 'tip4', 'tip5', 'tip6', 'cue', 'sneeze', 'all', 'daily', 'dailyDone', 'splash', 'tip7', 'tip8'];
+export const KEYS = ['title', 'start', 'howto', 'back', 'loading', 'safe', 'goal', 'cUp', 'cDown', 'cHold', 'cTop', 'tip1', 'tip2', 'tip3', 'say1', 'say2', 'say3', 'realize', 'done', 'doneSub', 'half', 'halfSub', 'fell', 'fellSub', 'levels', 'time', 'again', 'share', 'home', 'copied', 'shDone', 'shHalf', 'shFell', 'sound', 'next', 'cSide', 'tip4', 'tip5', 'tip6', 'cue', 'sneeze', 'all', 'daily', 'dailyDone', 'splash', 'tip7', 'tip8', 'endless', 'record', 'best', 'shEnd', 'tip9', 'mates', 'newMate', 'mBase', 'mFish', 'mBaker', 'mTwins', 'tip10'];
 
 const L = {
 ja: ['日本語',
@@ -50,6 +50,18 @@ ja: ['日本語',
   'わっ、水だ！', // splash
   '水が飛んでくる塔もある。となりの肩へ移るか、しがみついてしのごう。濡れると、しばらくすべりやすい。', // tip7
   '今日の塔は、世界中のみんなが同じ塔。挑戦できるのは1日1回。', // tip8
+  'どこまでも', // endless
+  '新記録！', // record
+  '最高記録', // best
+  '人間タワー「どこまでも」で{n}段まで登った！', // shEnd
+  '「どこまでも」は、塔が上へ伸び続ける。10段ごとの歓声で、みんな少し元気になる。', // tip9
+  '仲間', // mates
+  '新しい仲間', // newMate
+  '力持ち', // mBase
+  '漁師', // mFish
+  'パン屋', // mBaker
+  '双子', // mTwins
+  '塔を完成させるたびに、仲間が1人加わる。仲間が増えるほど、土台がにぎやかになり、「どこまでも」でもっと高く登れる。', // tip10
 ],
 en: ['English',
   'Human Tower', // title
@@ -99,6 +111,18 @@ en: ['English',
   'Whoa, water!', // splash
   'At some towers, water comes flying. Move to the next shoulders or cling on. Once wet, you slip for a while.', // tip7
   'Everyone in the world gets the same tower today. One try per day.', // tip8
+  'Endless', // endless
+  'New record!', // record
+  'Best', // best
+  'I climbed {n} levels up the endless human tower!', // shEnd
+  'In Endless, the tower keeps growing. A cheer every 10 levels gives everyone a little strength back.', // tip9
+  'Friends', // mates
+  'New friend', // newMate
+  'Strong one', // mBase
+  'Fisher', // mFish
+  'Baker', // mBaker
+  'Twins', // mTwins
+  'Each time you complete a tower, a friend joins. The more friends you have, the livelier the base and the higher you can climb in Endless.', // tip10
 ],
 es: ['Español',
   'Torre Humana', // title
@@ -148,6 +172,18 @@ es: ['Español',
   '¡Agua!', // splash
   'En algunas torres te lanzan agua. Pasa a los hombros de al lado o agárrate fuerte. Si te mojas, resbalas un rato.', // tip7
   'Hoy todo el mundo tiene la misma torre. Un intento al día.', // tip8
+  'Sin fin', // endless
+  '¡Nuevo récord!', // record
+  'Mejor marca', // best
+  '¡Subí {n} pisos de la torre humana sin fin!', // shEnd
+  'En Sin fin, la torre no deja de crecer. Cada 10 pisos, los vítores devuelven algo de fuerza a todos.', // tip9
+  'Amistades', // mates
+  'Se une', // newMate
+  'Forzudo', // mBase
+  'Pescador', // mFish
+  'Panadero', // mBaker
+  'Gemelos', // mTwins
+  'Cada vez que completas una torre, alguien se une. Cuanta más gente, más animada la base y más alto llegas en Sin fin.', // tip10
 ],
 pt: ['Português',
   'Torre Humana', // title
@@ -197,6 +233,18 @@ pt: ['Português',
   'Água!', // splash
   'Em algumas torres jogam água. Passe para os ombros ao lado ou agarre-se. Molhado, você escorrega por um tempo.', // tip7
   'Hoje o mundo todo tem a mesma torre. Uma tentativa por dia.', // tip8
+  'Sem fim', // endless
+  'Novo recorde!', // record
+  'Recorde', // best
+  'Subi {n} andares da torre humana sem fim!', // shEnd
+  'No Sem fim, a torre não para de crescer. A cada 10 andares, os aplausos devolvem um pouco de força a todos.', // tip9
+  'Amigos', // mates
+  'Novo amigo', // newMate
+  'Fortão', // mBase
+  'Pescador', // mFish
+  'Padeiro', // mBaker
+  'Gêmeos', // mTwins
+  'A cada torre completa, um amigo se junta. Com mais amigos, a base fica mais animada e você sobe mais alto no Sem fim.', // tip10
 ],
 de: ['Deutsch',
   'Menschenturm', // title
@@ -246,6 +294,18 @@ de: ['Deutsch',
   'Achtung, Wasser!', // splash
   'Bei manchen Türmen kommt Wasser geflogen. Wechsle zu den Schultern nebenan oder klammere dich fest. Wer nass ist, rutscht eine Weile.', // tip7
   'Alle auf der Welt haben heute denselben Turm. Ein Versuch pro Tag.', // tip8
+  'Endlos', // endless
+  'Neuer Rekord!', // record
+  'Rekord', // best
+  'Ich bin im endlosen Menschenturm {n} Stufen hochgeklettert!', // shEnd
+  'Im Modus Endlos wächst der Turm immer weiter. Alle 10 Stufen gibt der Jubel allen etwas Kraft zurück.', // tip9
+  'Freunde', // mates
+  'Neu dabei', // newMate
+  'Kraftprotz', // mBase
+  'Fischer', // mFish
+  'Bäcker', // mBaker
+  'Zwillinge', // mTwins
+  'Für jeden geschafften Turm kommt jemand dazu. Je mehr Freunde, desto mehr los ist unten und desto höher kommst du im Modus Endlos.', // tip10
 ],
 fr: ['Français',
   'Tour Humaine', // title
@@ -295,6 +355,18 @@ fr: ['Français',
   'Oh, de l’eau !', // splash
   'À certaines tours, on lance de l’eau. Passez aux épaules d’à côté ou agrippez-vous. Une fois mouillé, ça glisse un moment.', // tip7
   'Aujourd’hui, tout le monde a la même tour. Un essai par jour.', // tip8
+  'Sans fin', // endless
+  'Nouveau record !', // record
+  'Record', // best
+  'J’ai grimpé {n} étages de la tour humaine sans fin !', // shEnd
+  'En mode Sans fin, la tour grandit toujours. Tous les 10 étages, les acclamations redonnent un peu de force à tous.', // tip9
+  'Amis', // mates
+  'Nouvel ami', // newMate
+  'Costaud', // mBase
+  'Pêcheur', // mFish
+  'Boulanger', // mBaker
+  'Jumeaux', // mTwins
+  'À chaque tour terminée, un ami vous rejoint. Plus vous avez d’amis, plus la base est animée et plus vous montez haut en mode Sans fin.', // tip10
 ],
 it: ['Italiano',
   'Torre Umana', // title
@@ -344,6 +416,18 @@ it: ['Italiano',
   'Oh, acqua!', // splash
   'In alcune torri arriva dell’acqua. Passa alle spalle accanto o tieniti forte. Da bagnato si scivola per un po’.', // tip7
   'Oggi tutto il mondo ha la stessa torre. Un tentativo al giorno.', // tip8
+  'Senza fine', // endless
+  'Nuovo record!', // record
+  'Record', // best
+  'Ho scalato {n} piani della torre umana senza fine!', // shEnd
+  'In Senza fine la torre continua a crescere. Ogni 10 piani gli applausi ridanno un po’ di forza a tutti.', // tip9
+  'Amici', // mates
+  'Nuovo amico', // newMate
+  'Forzuto', // mBase
+  'Pescatore', // mFish
+  'Fornaio', // mBaker
+  'Gemelli', // mTwins
+  'Per ogni torre completata si unisce un amico. Più amici hai, più la base è vivace e più in alto arrivi in Senza fine.', // tip10
 ],
 ko: ['한국어',
   '인간 탑 오르기', // title
@@ -393,6 +477,18 @@ ko: ['한국어',
   '앗, 물이다!', // splash
   '물이 날아오는 탑도 있어요. 옆 사람 어깨로 옮기거나 꼭 매달리세요. 젖으면 한동안 미끄러워요.', // tip7
   '오늘의 탑은 전 세계 모두에게 같은 탑이에요. 도전은 하루 한 번.', // tip8
+  '끝없이', // endless
+  '신기록!', // record
+  '최고 기록', // best
+  '끝없는 인간 탑을 {n}단까지 올랐다!', // shEnd
+  '「끝없이」에서는 탑이 계속 자라요. 10단마다 환호를 받아 모두 조금씩 기운을 되찾아요.', // tip9
+  '동료', // mates
+  '새 동료', // newMate
+  '장사', // mBase
+  '어부', // mFish
+  '제빵사', // mBaker
+  '쌍둥이', // mTwins
+  '탑을 완성할 때마다 동료가 한 명 늘어요. 동료가 많을수록 바닥이 북적이고 「끝없이」에서 더 높이 오를 수 있어요.', // tip10
 ],
 'zh-Hant': ['繁體中文',
   '攀登人塔', // title
@@ -442,6 +538,18 @@ ko: ['한국어',
   '哇，有水！', // splash
   '有些塔會有水飛過來。移到旁邊的肩膀，或緊緊抱住。弄濕後會滑一陣子。', // tip7
   '今日之塔全世界都一樣。每天只能挑戰一次。', // tip8
+  '無限攀登', // endless
+  '新紀錄！', // record
+  '最佳紀錄', // best
+  '我在無限人塔爬到了第{n}層！', // shEnd
+  '「無限攀登」的塔會一直長高。每10層響起歡呼，大家就恢復一點力氣。', // tip9
+  '夥伴', // mates
+  '新夥伴', // newMate
+  '大力士', // mBase
+  '漁夫', // mFish
+  '麵包師傅', // mBaker
+  '雙胞胎', // mTwins
+  '每完成一座塔，就有一位夥伴加入。夥伴越多，底座越熱鬧，在「無限攀登」也能爬得越高。', // tip10
 ],
 id: ['Bahasa Indonesia',
   'Menara Manusia', // title
@@ -491,6 +599,18 @@ id: ['Bahasa Indonesia',
   'Wah, air!', // splash
   'Di beberapa menara, air akan disiramkan. Pindah ke bahu sebelah atau berpegangan erat. Kalau basah, licin untuk sementara.', // tip7
   'Hari ini semua orang di dunia mendapat menara yang sama. Satu kali coba per hari.', // tip8
+  'Tanpa akhir', // endless
+  'Rekor baru!', // record
+  'Rekor', // best
+  'Aku memanjat {n} tingkat menara manusia tanpa akhir!', // shEnd
+  'Di Tanpa akhir, menara terus bertambah tinggi. Setiap 10 tingkat, sorakan memulihkan sedikit tenaga semua orang.', // tip9
+  'Teman', // mates
+  'Teman baru', // newMate
+  'Si kuat', // mBase
+  'Nelayan', // mFish
+  'Tukang roti', // mBaker
+  'Si kembar', // mTwins
+  'Setiap menara yang selesai menambah satu teman. Makin banyak teman, makin ramai bagian bawah dan makin tinggi kamu bisa naik di Tanpa akhir.', // tip10
 ],
 ru: ['Русский',
   'Башня из людей', // title
@@ -540,6 +660,18 @@ ru: ['Русский',
   'Ой, вода!', // splash
   'У некоторых башен летит вода. Перейди на соседние плечи или держись крепче. Мокрые руки какое-то время скользят.', // tip7
   'Сегодня у всех в мире одна и та же башня. Одна попытка в день.', // tip8
+  'Без конца', // endless
+  'Новый рекорд!', // record
+  'Рекорд', // best
+  'Мой рекорд в бесконечной живой башне — уровень {n}!', // shEnd
+  'В режиме «Без конца» башня всё растёт. Каждые 10 уровней крики толпы возвращают всем немного сил.', // tip9
+  'Друзья', // mates
+  'Новый друг', // newMate
+  'Силач', // mBase
+  'Рыбак', // mFish
+  'Пекарь', // mBaker
+  'Близнецы', // mTwins
+  'За каждую пройденную башню приходит новый друг. Чем больше друзей, тем многолюднее внизу и тем выше заберёшься в режиме «Без конца».', // tip10
 ],
 vi: ['Tiếng Việt',
   'Tháp Người', // title
@@ -589,6 +721,18 @@ vi: ['Tiếng Việt',
   'Ôi, nước!', // splash
   'Ở một số tháp, nước sẽ bay tới. Hãy sang vai bên cạnh hoặc bám thật chặt. Bị ướt thì sẽ trơn một lúc.', // tip7
   'Hôm nay cả thế giới có cùng một tòa tháp. Mỗi ngày chỉ thử một lần.', // tip8
+  'Vô tận', // endless
+  'Kỷ lục mới!', // record
+  'Kỷ lục', // best
+  'Tôi đã leo {n} tầng của tháp người vô tận!', // shEnd
+  'Ở chế độ Vô tận, tháp cứ cao mãi. Cứ 10 tầng, tiếng reo hò giúp mọi người hồi lại chút sức.', // tip9
+  'Bạn bè', // mates
+  'Bạn mới', // newMate
+  'Lực sĩ', // mBase
+  'Ngư dân', // mFish
+  'Thợ bánh', // mBaker
+  'Song sinh', // mTwins
+  'Mỗi lần hoàn thành một tháp, một người bạn sẽ tham gia. Càng nhiều bạn, chân tháp càng đông vui và bạn càng leo cao hơn ở Vô tận.', // tip10
 ],
 tr: ['Türkçe',
   'İnsan Kulesi', // title
@@ -638,6 +782,18 @@ tr: ['Türkçe',
   'Eyvah, su!', // splash
   'Bazı kulelerde su atılır. Yandaki omuza geç ya da sıkı tutun. Islanınca bir süre kayarsın.', // tip7
   'Bugün bütün dünya aynı kuleye tırmanıyor. Günde bir deneme.', // tip8
+  'Sonsuz', // endless
+  'Yeni rekor!', // record
+  'Rekor', // best
+  'Sonsuz insan kulesinde {n} kat tırmandım!', // shEnd
+  'Sonsuz modunda kule hep büyür. Her 10 katta bir tezahürat herkese biraz güç verir.', // tip9
+  'Dostlar', // mates
+  'Yeni dost', // newMate
+  'Pehlivan', // mBase
+  'Balıkçı', // mFish
+  'Fırıncı', // mBaker
+  'İkizler', // mTwins
+  'Her tamamlanan kulede bir dost katılır. Dostların arttıkça taban şenlenir ve Sonsuz modunda daha yükseğe çıkarsın.', // tip10
 ],
 th: ['ไทย',
   'หอคอยมนุษย์', // title
@@ -687,6 +843,18 @@ th: ['ไทย',
   'โอ๊ะ น้ำ!', // splash
   'บางหอจะมีน้ำสาดมา ย้ายไปไหล่ข้าง ๆ หรือเกาะให้แน่น ถ้าเปียกจะลื่นไปสักพัก', // tip7
   'วันนี้ทุกคนทั่วโลกได้หอเดียวกัน ลองได้วันละครั้ง', // tip8
+  'ไม่มีที่สิ้นสุด', // endless
+  'สถิติใหม่!', // record
+  'สถิติสูงสุด', // best
+  'ฉันปีนหอมนุษย์ไม่มีที่สิ้นสุดได้ {n} ชั้น!', // shEnd
+  'ในโหมดไม่มีที่สิ้นสุด หอจะสูงขึ้นเรื่อย ๆ ทุก 10 ชั้น เสียงเชียร์จะทำให้ทุกคนมีแรงขึ้นเล็กน้อย', // tip9
+  'เพื่อน', // mates
+  'เพื่อนใหม่', // newMate
+  'จอมพลัง', // mBase
+  'ชาวประมง', // mFish
+  'คนทำขนมปัง', // mBaker
+  'ฝาแฝด', // mTwins
+  'ทุกครั้งที่ทำหอสำเร็จ จะมีเพื่อนมาเพิ่มหนึ่งคน ยิ่งเพื่อนมาก ฐานยิ่งคึกคัก และปีนได้สูงขึ้นในโหมดไม่มีที่สิ้นสุด', // tip10
 ],
 ar: ['العربية',
   'البرج البشري', // title
@@ -736,6 +904,18 @@ ar: ['العربية',
   'ماء!', // splash
   'في بعض الأبراج يُرشّ الماء. انتقل إلى الكتفين المجاورين أو تشبّث جيدًا. إذا ابتللت ستنزلق لبعض الوقت.', // tip7
   'اليوم للجميع في العالم البرج نفسه. محاولة واحدة في اليوم.', // tip8
+  'بلا نهاية', // endless
+  'رقم قياسي جديد!', // record
+  'أفضل رقم', // best
+  'تسلقت {n} طوابق في البرج البشري الذي لا ينتهي!', // shEnd
+  'في «بلا نهاية» يستمر البرج في الارتفاع. كل 10 طوابق يعيد الهتاف للجميع بعض القوة.', // tip9
+  'الأصدقاء', // mates
+  'صديق جديد', // newMate
+  'القوي', // mBase
+  'الصياد', // mFish
+  'الخباز', // mBaker
+  'التوأمان', // mTwins
+  'كلما أكملت برجًا انضم إليك صديق. كلما زاد الأصدقاء ازدحمت القاعدة وصعدت أعلى في «بلا نهاية».', // tip10
 ],
 hi: ['हिन्दी',
   'मानव मीनार', // title
@@ -785,6 +965,18 @@ hi: ['हिन्दी',
   'अरे, पानी!', // splash
   'कुछ मीनारों पर पानी फेंका जाता है। बगल के कंधों पर जाएँ या कसकर पकड़ें। भीगने पर थोड़ी देर फिसलन रहती है।', // tip7
   'आज दुनिया भर में सबके लिए एक ही मीनार है। दिन में एक ही मौका।', // tip8
+  'अंतहीन', // endless
+  'नया रिकॉर्ड!', // record
+  'सर्वश्रेष्ठ', // best
+  'मैं अंतहीन मानव मीनार पर {n} मंज़िल तक पहुँचा!', // shEnd
+  'अंतहीन में मीनार बढ़ती ही जाती है। हर 10 मंज़िल पर तालियाँ सबको थोड़ी ताकत लौटाती हैं।', // tip9
+  'साथी', // mates
+  'नया साथी', // newMate
+  'पहलवान', // mBase
+  'मछुआरा', // mFish
+  'बेकर', // mBaker
+  'जुड़वाँ', // mTwins
+  'हर पूरी मीनार पर एक साथी जुड़ता है। जितने ज़्यादा साथी, उतनी रौनक नीचे और उतनी ऊँची चढ़ाई अंतहीन में।', // tip10
 ],
 bn: ['বাংলা',
   'মানব মিনার', // title
@@ -834,6 +1026,18 @@ bn: ['বাংলা',
   'আরে, পানি!', // splash
   'কিছু মিনারে পানি ছুটে আসে। পাশের কাঁধে যান বা শক্ত করে ধরে থাকুন। ভিজলে কিছুক্ষণ পিছল থাকে।', // tip7
   'আজ সারা বিশ্বে সবার জন্য একই মিনার। দিনে একবার চেষ্টা।', // tip8
+  'অন্তহীন', // endless
+  'নতুন রেকর্ড!', // record
+  'সেরা', // best
+  'অন্তহীন মানব মিনারে আমি {n} তলা পর্যন্ত উঠেছি!', // shEnd
+  'অন্তহীনে মিনার বাড়তেই থাকে। প্রতি ১০ তলায় উল্লাস সবাইকে একটু শক্তি ফিরিয়ে দেয়।', // tip9
+  'সঙ্গী', // mates
+  'নতুন সঙ্গী', // newMate
+  'পালোয়ান', // mBase
+  'জেলে', // mFish
+  'রুটিওয়ালা', // mBaker
+  'যমজ', // mTwins
+  'প্রতিটি মিনার শেষ করলে একজন সঙ্গী যোগ দেয়। সঙ্গী যত বেশি, নিচে তত জমজমাট, আর অন্তহীনে তত উঁচুতে ওঠা যায়।', // tip10
 ],
 ur: ['اردو',
   'انسانی مینار', // title
@@ -883,6 +1087,18 @@ ur: ['اردو',
   'ارے، پانی!', // splash
   'کچھ میناروں پر پانی پھینکا جاتا ہے۔ ساتھ والے کندھوں پر جائیں یا مضبوطی سے پکڑیں۔ بھیگنے پر کچھ دیر پھسلن رہتی ہے۔', // tip7
   'آج دنیا بھر میں سب کے لیے ایک ہی مینار ہے۔ دن میں ایک ہی موقع۔', // tip8
+  'لامتناہی', // endless
+  'نیا ریکارڈ!', // record
+  'بہترین', // best
+  'میں لامتناہی انسانی مینار کی {n} منزل تک چڑھا!', // shEnd
+  'لامتناہی میں مینار بڑھتا ہی جاتا ہے۔ ہر 10 منزل پر نعرے سب کو تھوڑی طاقت لوٹاتے ہیں۔', // tip9
+  'ساتھی', // mates
+  'نیا ساتھی', // newMate
+  'پہلوان', // mBase
+  'مچھیرا', // mFish
+  'نانبائی', // mBaker
+  'جڑواں', // mTwins
+  'ہر مکمل مینار پر ایک ساتھی شامل ہوتا ہے۔ جتنے زیادہ ساتھی، نیچے اتنی رونق اور لامتناہی میں اتنی ہی اونچی چڑھائی۔', // tip10
 ],
 sw: ['Kiswahili',
   'Mnara wa Watu', // title
@@ -932,6 +1148,18 @@ sw: ['Kiswahili',
   'Lo, maji!', // splash
   'Kwenye baadhi ya minara, maji hurushwa. Hamia mabega ya pembeni au shikilia kwa nguvu. Ukilowa, utateleza kwa muda.', // tip7
   'Leo dunia nzima ina mnara uleule. Jaribio moja kwa siku.', // tip8
+  'Bila mwisho', // endless
+  'Rekodi mpya!', // record
+  'Rekodi', // best
+  'Nimepanda ngazi {n} za mnara wa watu usio na mwisho!', // shEnd
+  'Katika Bila mwisho, mnara huzidi kukua. Kila ngazi 10, shangwe huwarudishia wote nguvu kidogo.', // tip9
+  'Marafiki', // mates
+  'Rafiki mpya', // newMate
+  'Mwenye nguvu', // mBase
+  'Mvuvi', // mFish
+  'Mwokaji', // mBaker
+  'Mapacha', // mTwins
+  'Kila ukikamilisha mnara, rafiki mmoja hujiunga. Marafiki wakiongezeka, chini huchangamka na utapanda juu zaidi katika Bila mwisho.', // tip10
 ],
 ta: ['தமிழ்',
   'மனிதக் கோபுரம்', // title
@@ -981,6 +1209,18 @@ ta: ['தமிழ்',
   'ஆ, தண்ணீர்!', // splash
   'சில கோபுரங்களில் தண்ணீர் பாயும். பக்கத்துத் தோளுக்கு மாறு அல்லது இறுகப் பிடி. நனைந்தால் சிறிது நேரம் வழுக்கும்.', // tip7
   'இன்று உலகம் முழுவதும் ஒரே கோபுரம். ஒரு நாளுக்கு ஒரு முயற்சி.', // tip8
+  'முடிவில்லா', // endless
+  'புதிய சாதனை!', // record
+  'சிறந்தது', // best
+  'முடிவில்லா மனிதக் கோபுரத்தில் {n} அடுக்கு வரை ஏறினேன்!', // shEnd
+  'முடிவில்லா ஆட்டத்தில் கோபுரம் வளர்ந்துகொண்டே போகும். ஒவ்வொரு 10 அடுக்கிலும் ஆரவாரம் எல்லோருக்கும் கொஞ்சம் வலிமை தரும்.', // tip9
+  'நண்பர்கள்', // mates
+  'புதிய நண்பர்', // newMate
+  'பலசாலி', // mBase
+  'மீனவர்', // mFish
+  'ரொட்டிக்காரர்', // mBaker
+  'இரட்டையர்', // mTwins
+  'ஒவ்வொரு கோபுரத்தை முடிக்கும்போதும் ஒரு நண்பர் சேர்வார். நண்பர்கள் கூடக் கூட அடித்தளம் களைகட்டும்; முடிவில்லா ஆட்டத்தில் இன்னும் உயரம் ஏறலாம்.', // tip10
 ],
 };
 export const LANGS = Object.keys(L);

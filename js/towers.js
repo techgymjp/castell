@@ -24,3 +24,23 @@ export function dailyTower(y, m, d) {
   if (twins) { who[1][who[1].indexOf('n') < 0 ? 0 : who[1].indexOf('n')] = 't'; const r = who[levels - 1], i = r.indexOf('n'); r[i < 0 ? 0 : i] = 't'; }
   return { levels, width, who, pot: rnd() < .35, water: rnd() < .35 };
 }
+
+// 仲間集め：塔を完成させるたびに、この順で1人ずつ加わる
+export const MATES = ['base', 'fish', 'baker', 'twins'], MATE_MAX = 16;
+export const mateCount = n => Object.fromEntries(MATES.map((k, i) => [k, Math.max(0, Math.floor((Math.min(n, MATE_MAX) + 3 - i) / 4))]));
+
+// どこまでも：登るほど上に伸びる塔。並びはいつも同じで、仲間が増えると支える人が良くなる
+export function endlessTower(mates = 0) {
+  const m = mateCount(mates); let s = 90210; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  return {
+    endless: true, levels: Infinity, width: 3, who: [], water: true, waterFrom: 12, steady: m.base, bread: m.baker,
+    restart() { s = 90210; this.who.length = 0; },
+    row() {
+      const t = this.who.length, r = Array.from({ length: 7 }, rnd), at = r[0] * 3 | 0, out = ['n', 'n', 'n']; if (t < 2) return out;
+      if (r[1] < .2 + .1 * m.fish) out[at] = 'f';
+      if (r[2] < Math.min(.85, .45 + t * .02)) out[(at + 1) % 3] = r[4] < .2 * m.twins ? 't' : 'r';
+      if (t > 7 && r[3] < Math.min(.6, t * .025)) out[(at + 2) % 3] = r[5] < .2 * m.twins ? 't' : 'r';
+      if (t % 9 === 6) out[(at + 2) % 3] = 'b'; return out;
+    },
+  };
+}

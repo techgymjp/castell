@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { play } from './bots.js'; import { Sim } from '../js/sim.js'; import { TOWERS, dailyTower } from '../js/towers.js'; import { LANGS, KEYS, table } from '../js/i18n.js';
+import { play } from './bots.js'; import { Sim } from '../js/sim.js'; import { TOWERS, dailyTower, endlessTower, mateCount } from '../js/towers.js'; import { LANGS, KEYS, table } from '../js/i18n.js';
 
 const all = f => TOWERS.forEach((_, tower) => f(tower));
 const GRID = [2.5, 4, 6, 99].flatMap(patience => [.2, .25, .3, .35, .4, .45].flatMap(moveAt => [.2, .45].flatMap(react => [false, true].map(cling => ({ patience, moveAt, react, cling })))));
@@ -29,3 +29,10 @@ test('今日の塔は、同じ日なら同じ形で、必ず降りきれる', ()
     assert.ok([.25, .3, .35, .4].some(moveAt => [4, 6, 99].some(patience => [false, true].some(cling => play({ shape: w, moveAt, patience, cling, pick: true, dodge: true }).state === 'done'))), a.join('-')); }
   assert.ok(seen.size > 340, `${seen.size}通り`);
 });
+test('どこまでも：必ず終わりが来て、仲間が多いほど高く登れる', () => {
+  const med = m => { const r = [.25, .3, .35, .4].flatMap(moveAt => [3, 5].flatMap(patience => [false, true].map(cling => play({ shape: endlessTower(m), moveAt, patience, cling, pick: true, dodge: true })))); assert.ok(r.every(x => x.state === 'fallen' && x.time < 400)); return r.map(x => x.best).sort((a, b) => a - b)[8]; };
+  const a = med(0), b = med(16); assert.ok(a >= 10, `${a}段`); assert.ok(b >= a + 5, `${a}→${b}段`);
+});
+test('どこまでも：もう一度始めても、塔の並びは同じ', () => { const s = new Sim(endlessTower(3)), up = () => { for (let i = 1; i < 30; i++) { s.pos = i; s.grow(); } return JSON.stringify(s.tower.who); }; const a = up(); s.reset(); assert.equal(s.tower.who.length, 8); assert.equal(up(), a); });
+test('どこまでも：10段ごとに、疲れが軽くなる', () => { const s = new Sim(endlessTower()); s.pos = s.best = 9; s.tired = .3; s.grow(); s.up(); while (s.move) s.step(); assert.ok(s.events.some(e => e.type === 'mile')); assert.ok(s.tired < .25); });
+test('仲間は、決まった順に1人ずつ増える', () => { assert.deepEqual(mateCount(0), { base: 0, fish: 0, baker: 0, twins: 0 }); assert.deepEqual(mateCount(5), { base: 2, fish: 1, baker: 1, twins: 1 }); assert.deepEqual(mateCount(16), { base: 4, fish: 4, baker: 4, twins: 4 }); });

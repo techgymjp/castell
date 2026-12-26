@@ -25,32 +25,36 @@ export class View {
     // 土台の人たち
     this.base = []; this.baseSets = {}; for (WIDTH of [1, 2, 4, 3]) { THIRD = Math.PI * 2 / WIDTH; const list = this.baseSets[WIDTH] = []; let k = 40;
     for (const [q, r] of (lite ? [.78, 1.13, 1.5] : [.78, 1.13, 1.48, 1.83, 2.2]).entries()) { const n = Math.round(r * Math.PI * 2 / .43); for (let i = 0; i < n; i++) { const a = (i + (q % 2) * .5) / n * Math.PI * 2; if (gap(a) < (q ? .4 : .34)) continue; list.push({ a, r, k: ++k, M: seat(a + Math.sin(k * 3) * .03, r + Math.sin(k * 5) * .04), pose: makePose(), look: makeLook(k) }); } } }
-    this.people = new People(this.scene, kit, { max: 24 + 1 + Math.max(...Object.values(this.baseSets).map(l => l.length)), shadow: true, lods: lite ? [1.7, 3.4, 7.5] : [3, 6, 12] });
+    this.people = new People(this.scene, kit, { max: 126 + 1 + Math.max(...Object.values(this.baseSets).map(l => l.length)), shadow: true, lods: lite ? [1.7, 3.4, 7.5] : [3, 6, 12] });
     // 見物客
     const N = lite ? 70 : 210, rnd = this.world.rnd; this.folk = []; const r0 = lite ? 2.2 : 2.9;
     while (this.folk.length < N) { const a = rnd() * Math.PI * 2, r = r0 + Math.pow(rnd(), .85) * (lite ? 6.5 : 8.5); if (r < 6 && gap(a) < .5 || this.folk.some(f => Math.hypot(f.x - Math.sin(a) * r, f.z - Math.cos(a) * r) < .36)) { if (rnd() < .98) continue; } this.folk.push({ x: Math.sin(a) * r, z: Math.cos(a) * r, M: seat(a + (rnd() - .5) * .5, r), pose: makePose(), look: makeLook(100 + this.folk.length * 3), k: rnd() * 6.28 }); }
     this.crowd = new People(this.scene, kit, { max: N, shadow: false, lods: lite ? [0, 2.4, 5] : [2, 4.5, 8], fine: lite ? 2 : 1 }); this.crowdJoy = -1;
-    this.cam = {}; this.camGoal = {}; this.look = v3(0, 0, 0); this.joy = 0; this.t = 0; this.sag = []; this.dir = v3(1, 0, 0); this.sideV = v3(0, 0, 1); this.frameNo = 0; this.clingK = 0;
+    this.cam = {}; this.camGoal = {}; this.look = v3(0, 0, 0); this.joy = 0; this.t = 0; this.sag = []; this.dir = v3(1, 0, 0); this.sideV = v3(0, 0, 1); this.frameNo = 0; this.clingK = 0; this.mates = 0; // mates: 仲間の集まり具合（0〜1）。土台と広場がにぎやかになる
   }
   // 塔を組み直す
   setTower(sim) {
-    WIDTH = this.width = sim.width; THIRD = Math.PI * 2 / WIDTH; RING = RINGS[WIDTH]; this.base = this.baseSets[WIDTH]; this.levels = sim.levels; this.TOP = this.levels * SHOULDER; this.tower = [];
+    WIDTH = this.width = sim.width; THIRD = Math.PI * 2 / WIDTH; RING = RINGS[WIDTH]; this.base = this.baseSets[WIDTH]; this.endless = !!sim.tower.endless; this.levels = sim.levels; this.norm = (4 / (this.endless ? 5 : this.levels)) ** .5; this.TOP = (this.endless ? 7 : this.levels) * SHOULDER; this.tower = []; this.rows = 0; this.addRows(sim); this.world.town(this.endless); this.world.lift(0);
+    this.base = this.base.filter((p, i) => p.r < (this.lite ? 1.25 : 1.6) || (i * 7) % 16 < 3 + 13 * this.mates);
+  }
+  addRows(sim) {
     const KIND = {
       f: { shirt: col('#2f4a68'), pattern: 1, cap: col('#24384f'), beard: 1, body: 1 }, r: { shirt: col('#b9cf3f'), pattern: 0, body: 2, beard: 0 }, b: { shirt: col('#f1ece0'), pattern: 0, cap: col('#f4f1ea'), body: 0, beard: .7 }, t: { shirt: col('#c43d38'), pattern: 3, body: 3, hair: 1 },
     };
-    sim.tower.who.forEach((row, t) => [...row].forEach((w, i) => { const n = t * WIDTH + i, look = makeLook(w === 't' ? 9 : n * 3 + 1 + this.levels, KIND[w] || {}); this.tower.push({ t, i, w, base: seat(i * THIRD, RING), pose: makePose(), look, M: new THREE.Matrix4(), yaw: 0, sneeze: 0 }); }));
-    for (const p of this.tower) { // となりの人の肩に手を置く
-      const inv = p.base.clone().invert(); p.grip = WIDTH === 1 ? [1, -1].map(s => v3(s * .13, p.t === this.levels - 1 ? 1.1 : 1.21, .04)) : [1, -1].map(s => { const own = v3(s * .14, 1.07, 0).applyMatrix4(p.base); let best = null; for (const q of this.tower) if (q.t === p.t && q !== p) for (const s2 of [1, -1]) { const h = v3(s2 * .115, 1.145, -.01).applyMatrix4(q.base); if (!best || h.distanceTo(own) < best.distanceTo(own)) best = h; } return best.applyMatrix4(inv); });
+    const fresh = sim.tower.who.slice(this.rows).flatMap((row, j) => { const t = this.rows + j; return [...row].map((w, i) => { const n = t * WIDTH + i, look = makeLook(w === 't' ? 9 : n * 3 + 1 + (this.endless ? 4 : this.levels), KIND[w] || {}); return { t, i, w, base: seat(i * THIRD, RING), pose: makePose(), look, M: new THREE.Matrix4(), yaw: 0, sneeze: 0 }; }); });
+    this.rows = sim.tower.who.length; this.tower.push(...fresh);
+    for (const p of fresh) { // となりの人の肩に手を置く
+      const inv = p.base.clone().invert(); p.grip = WIDTH === 1 ? [1, -1].map(s => v3(s * .13, p.t === this.levels - 1 ? 1.1 : 1.21, .04)) : [1, -1].map(s => { const own = v3(s * .14, 1.07, 0).applyMatrix4(p.base); let best = null; for (const q of fresh) if (q.t === p.t && q !== p) for (const s2 of [1, -1]) { const h = v3(s2 * .115, 1.145, -.01).applyMatrix4(q.base); if (!best || h.distanceTo(own) < best.distanceTo(own)) best = h; } return best.applyMatrix4(inv); });
     }
   }
-  reset(sim) { this.setTower(sim); this.fall = null; this.joyGoal = 0; this.sinceRaise = 0; this.sinceDone = 0; this.snap = true; this.laneA = 0; this.climber.pose.exK = 1; this.pop = 0; this.jet = null; this.shot = false; this.photo = null; this.world.pot(sim.tower.pot ? this.TOP + 1.43 : 0); }
+  reset(sim) { this.setTower(sim); this.fall = null; this.joyGoal = 0; this.sinceRaise = 0; this.sinceDone = 0; this.snap = true; this.laneA = 0; this.climber.pose.exK = 1; this.pop = 0; this.jet = null; this.shot = false; this.photo = null; this.crowdJoy = -1; this.world.pot(sim.tower.pot ? this.TOP + 1.43 : 0); }
   resize() { const w = innerWidth, h = innerHeight; this.renderer.setPixelRatio(this.dpr); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.wide = clamp((w / h - .5) / 1.1); }
   // 重い端末：画素数 → 影 の順に軽くする
   lower() { if (this.dpr > .8) { this.dpr = Math.max(.8, this.dpr * .82); this.resize(); } else if (this.world.sun.castShadow) this.world.sun.castShadow = false; }
 
   // 高さ y での塔のずれと傾き
   frame(y, out) {
-    const T = 4.48, u = clamp(y / T, 0, 1.6), d = this.lean * SWAY * Math.pow(u, 1.4) * (4 / this.levels) ** .5, e = this.lean2 * SWAY * .3 * Math.pow(u, 1.4), ang = -this.lean * SWAY * 1.4 / T * Math.pow(u, .4) * .8;
+    const T = 4.48, u = clamp(y / T, 0, 1.6), d = this.lean * SWAY * Math.pow(u, 1.4) * this.norm, e = this.lean2 * SWAY * .3 * Math.pow(u, 1.4), ang = -this.lean * SWAY * 1.4 / T * Math.pow(u, .4) * .8;
     _q.setFromAxisAngle(this.sideV, ang); _p.set(0, y, 0).addScaledVector(this.dir, d).addScaledVector(this.sideV, e); return out.compose(_p, _q, _one);
   }
   who(t, i) { return this.tower[t * this.width + i]; }
@@ -63,14 +67,16 @@ export class View {
     if (sim.raised) this.sinceRaise += dt; if (sim.state === 'done') this.sinceDone += dt;
     const cheering = sim.raised && this.sinceRaise > .45 && this.sinceRaise < 3.1; this.pop = Math.max(0, (this.pop || 0) - dt * 1.4);
     this.joyGoal = cheering || sim.state === 'done' ? 1 : 0; this.joy += (Math.max(this.joyGoal, Math.min(.6, this.pop)) - this.joy) * Math.min(1, dt * 4);
-    if (sim.state === 'fallen' && !this.fall) this.startFall(); if (this.fall) this.fall.t += dt;
+    const snapEnd = this.endless && sim.state === 'fallen' && !this.fall && !this.shot; if (this.rows < sim.tower.who.length) this.addRows(sim);
+    if (sim.state === 'fallen' && !this.fall && !snapEnd) this.startFall(sim); if (this.fall) this.fall.t += dt;
     const P = this.people; P.begin(dt, this.camera); P.uniforms.uTime.value = this.crowd.uniforms.uTime.value = t;
 
     // ---- 塔の人 ----
     let y = 0; const down = this.sag, tr = this.tower.map(p => clamp(sim.weary(p.t, p.i) / .5)), avg = clamp(sim.tired / .5);
-    for (let k = 0; k < this.levels; k++) { down[k] = y; let mean = 0; for (let i = 0; i < WIDTH; i++) mean += tr[k * WIDTH + i] / WIDTH; y += SHOULDER - (.006 + .042 * (avg * .5 + mean * .5) * (.7 + .3 * Math.sin(st * 17 + k))); } down[this.levels] = y;
+    for (let k = 0; k < this.rows; k++) { down[k] = y; let mean = 0; for (let i = 0; i < WIDTH; i++) mean += tr[k * WIDTH + i] / WIDTH; y += SHOULDER - (.006 + .042 * (avg * .5 + mean * .5) * (.7 + .3 * Math.sin(st * 17 + k))); } down[this.rows] = y;
     const cy = this.climbHeight(sim), held = sim.heldTier(m ? m.to : sim.pos), lane = m ? m.toLane : sim.lane;
     this.tower.forEach((p, n) => {
+      if (this.endless && (p.t < sim.pos - 30 && p.t > 5 || snapEnd && p.t > sim.pos)) return; // 遠すぎる人は描かない
       const o = p.pose, w = tr[n], s = p.t * 2.1 + p.i * 1.7, dip = SHOULDER - (down[p.t + 1] - down[p.t]); p.sneeze = Math.max(0, p.sneeze - dt * 1.6);
       if (!this.fall) {
         o.hip.set(Math.sin(st * 21 + s) * .010 * w, .698 - dip, -.01 - .03 * w); o.leanZ = .03 + .05 * w + p.sneeze * .1; o.leanX = Math.sin(st * 1.1 + s) * .008;
@@ -84,7 +90,8 @@ export class View {
         if (o.expr < 2 && (st * .37 + s * .31) % 1 < .04) o.expr = EXPR.blink;
         this.frame(down[p.t], p.M).multiply(p.base);
       } else if (p.t === 0) { const e = ease(this.fall.t, 0, .6); o.hip.set(0, .69 - .2 * e, -.06 * e); o.expr = this.fall.t < .8 ? EXPR.wow : EXPR.laugh; o.stress = .3; o.headX = -.2; p.M.copy(p.base); if (this.fall.t > .9) o.hip.y += Math.abs(Math.sin(t * 9 + s)) * .03; }
-      else this.tumble(p);
+      else if (p.fall) this.tumble(p);
+      else { p.y0 ??= p.M.elements[13]; const T = this.fall.t - (p.t % 5) * .05; p.M.elements[13] = p.y0 - (T > 0 ? 9 * T * T : 0); o.expr = EXPR.wow; if (p.M.elements[13] < 1.2) return; } // どこまでも：途中の人は、まっすぐ土台の中へ降りる
       P.draw(p.M, o, p.look, p.t === held && p.i === lane ? -1 : 0);
     });
     // ---- 登る人 ----
@@ -107,22 +114,22 @@ export class View {
       }
       P.draw(_m, o, p.look);
     }
-    P.flush(); this.drawCrowd(dt, sim); this.world.confetti(t, dt); this.water(dt, sim, cy); this.moveCamera(dt, sim, mode, cy);
+    P.flush(); this.drawCrowd(dt, sim); this.world.confetti(t, dt); if (this.endless) this.world.lift(this.cam.y || 0); this.water(dt, sim, cy); this.moveCamera(dt, sim, mode, cy);
     if (this.world.sun.castShadow || this.frameNo < 3) this.renderer.shadowMap.needsUpdate = !this.lite || this.frameNo % 2 === 0 || this.frameNo < 3;
-    if (sim.raised && !this.shot && this.sinceRaise > 1.15 && !this.fall) this.takePhoto();
+    if (sim.raised && !this.shot && this.sinceRaise > 1.15 && !this.fall) this.takePhoto(); if (snapEnd) this.takePhoto(cy);
     this.renderer.render(this.scene, this.camera);
   }
 
   // 手を挙げた瞬間を、広場の遠くから写す
-  takePhoto() {
-    this.shot = true; const r = this.renderer, c = this.camera, W = 720, H = 900, keep = [c.position.clone(), c.quaternion.clone(), c.fov, c.aspect], a = this.camLane + .85, h = this.TOP + 2.1, d = Math.max(9, h * 1.42);
-    r.setPixelRatio(1); r.setSize(W, H, false); c.position.set(Math.sin(a) * d, 2.6, Math.cos(a) * d); c.up.set(0, 1, 0); c.lookAt(0, h * .5, 0); c.fov = 2 * Math.atan(h * .6 / d) * 180 / Math.PI; c.aspect = W / H; c.updateProjectionMatrix(); r.render(this.scene, c);
+  takePhoto(reach) {
+    this.shot = true; const r = this.renderer, c = this.camera, W = 720, H = 900, keep = [c.position.clone(), c.quaternion.clone(), c.fov, c.aspect], a = this.camLane + .85, h = reach ? reach + 2.4 : this.TOP + 2.1, d = Math.max(9, h * (reach ? 1.15 : 1.42)), cy = d > 13.5 ? d * .74 : 2.6, fog = this.scene.fog.far; this.scene.fog.far = 75 + d * 4;
+    r.setPixelRatio(1); r.setSize(W, H, false); c.position.set(Math.sin(a) * d, cy, Math.cos(a) * d); c.up.set(0, 1, 0); c.lookAt(0, h * .5, 0); c.fov = 2 * Math.atan(h * .6 / Math.hypot(d, cy - h * .5)) * 180 / Math.PI; c.aspect = W / H; c.updateProjectionMatrix(); r.render(this.scene, c); this.scene.fog.far = fog;
     const p = this.photo = document.createElement('canvas'); p.width = W; p.height = H; p.getContext('2d').drawImage(r.domElement, 0, 0, W, H);
     this.resize(); c.position.copy(keep[0]); c.quaternion.copy(keep[1]); c.fov = keep[2]; c.aspect = keep[3]; c.updateProjectionMatrix();
   }
 
   // 水：見物客のひとりが、ねらった列へ放つ
-  splash(lane, cue) { const a = lane * THIRD + .95; this.jet = { lane, t: 0, cue, from: v3(Math.sin(a) * 3.1, 1.25, Math.cos(a) * 3.1), hit: false }; }
+  splash(lane, cue) { const a = lane * THIRD + .95; this.jet = { lane, t: 0, cue, from: v3(Math.sin(a) * 3.1, Math.max(1.25, this.climber.M.elements[13] - 7), Math.cos(a) * 3.1), hit: false }; }
   water(dt, sim, cy) {
     const j = this.jet; if (j) j.t += dt; const wet = sim.wet > 0 && !this.fall && sim.state === 'play';
     if (!j && !wet) return this.world.drops(null);
@@ -148,7 +155,7 @@ export class View {
   drawCrowd(dt, sim) {
     const goal = this.fall ? (this.fall.t < 1.1 ? .5 : 1) : this.joy, j = Math.round(goal * 8) / 8; this.crowd.uniforms.uHop.value = this.fall && this.fall.t < 1.1 ? 0 : goal; if (j === this.crowdJoy && this.frameNo % 90) return; this.crowdJoy = j;
     this.crowd.begin(1, this.camera);
-    this.folk.forEach((f, n) => { const o = f.pose, k = f.k; o.hip.set(0, .698, 0); o.feet[0].set(.09, 0, .02); o.feet[1].set(-.09, 0, -.02); o.headX = -.28; o.headY = Math.sin(k * 3) * .15;
+    const N = this.folk.length * (.55 + .45 * this.mates); this.folk.forEach((f, n) => { if (n >= N) return; const o = f.pose, k = f.k; o.hip.set(0, .698, 0); o.feet[0].set(.09, 0, .02); o.feet[1].set(-.09, 0, -.02); o.headX = -.28; o.headY = Math.sin(k * 3) * .15;
       for (let i = 0; i < 2; i++) { const s = i ? -1 : 1, a = n % 4 === 0 ? [.07, .98, .2] : n % 4 === 1 ? [.1, .82, .16] : [.2, .62, .05], up = j * (n % 5 === i ? .6 : 1); o.hands[i].set(s * (a[0] + (.17 - a[0]) * up), a[1] + (1.46 - a[1]) * up, a[2] + (.06 - a[2]) * up); }
       o.elbowOut = .6; o.expr = j > .3 ? (this.fall && this.fall.t < 1.1 ? EXPR.wow : EXPR.laugh) : sim.sway > .6 ? EXPR.wow : n % 3 ? EXPR.calm : EXPR.smile; o.exK = 1; o.exB = o.expr; this.crowd.draw(f.M, o, f.look); }); this.crowd.flush();
   }
@@ -190,13 +197,13 @@ export class View {
     c.M.multiply(_m.makeRotationY(yaw));
   }
 
-  startFall() {
-    const f = this.fall = { t: 0, list: [] }, all = [this.climber, ...this.tower.filter(p => p.t > 0).reverse()], n = all.length;
+  startFall(sim) {
+    const f = this.fall = { t: 0, list: [] }, all = [this.climber, ...this.tower.filter(p => p.t > 0 && (!this.endless || p.t < 3 || Math.abs(p.t - sim.pos) < 3)).reverse()], n = all.length;
     all.forEach((p, i) => {
       const me = p === this.climber, c = v3(0, me ? 0 : .7, me ? p.pose.hip.z : 0).applyMatrix4(p.M), q0 = new THREE.Quaternion().setFromRotationMatrix(p.M);
-      let a = me ? this.laneA + .72 : i * 2.399 + .4, r = me ? 1.12 : .82 + (i % 3) * (this.lite ? .26 : .42) + (i > 14 ? .16 : 0); for (let k = 0; k < 9 && gap(a) < .42; k++) a += .16;
+      let a = me ? this.laneA + .72 : i * 2.399 + .4, r = me ? 1.12 : .78 + (i % 3) * (this.lite ? .17 : .28) + (i > 14 ? .06 : 0); for (let k = 0; k < 9 && gap(a) < .42; k++) a += .16;
       const q1 = new THREE.Quaternion().setFromAxisAngle(UP, a + (i % 2 ? .5 : -.4)).multiply(new THREE.Quaternion().setFromAxisAngle(v3(1, 0, 0), -Math.PI / 2 + .1)), q2 = new THREE.Quaternion().setFromAxisAngle(UP, this.laneA + .1 + (i - n / 2) * .1);
-      p.fall = { c, q0, q1, q2, x: Math.sin(a) * r, z: Math.cos(a) * r, y: 1.46 + (i > 9 ? .16 : 0), delay: (i % 4) * .07, dur: .55 + c.y * .13, land: 0, i }; f.list.push(p.fall); if (me) p.pose.hip.set(0, .69, 0);
+      p.fall = { c, q0, q1, q2, x: Math.sin(a) * r, z: Math.cos(a) * r, y: 1.46 + (i > 9 ? .16 : 0), delay: (i % 4) * .07, dur: Math.min(1.5, .55 + c.y * .13), land: 0, i }; f.list.push(p.fall); if (me) p.pose.hip.set(0, .69, 0);
     });
   }
   tumble(p) {
@@ -217,7 +224,7 @@ export class View {
     else if (sim.raised) { Object.assign(g, { az: AISLE + .2 - .16 * up, dist: 2.75 - .35 * up, y: cy + 1.95 + .5 * up, lookY: cy + .28 - .75 * up, r: .55, fov: 62 + 9 * up - w * 13 }); speed = this.sinceRaise < 4.6 ? 2.2 : 3.4; }
     else Object.assign(g, { az: AISLE + .32 - .3 * up, dist: 3.35 - .45 * up, y: cy + 1.85, lookY: cy + .85 - .3 * up, r: .4, fov: 58 + 8 * up - w * 12 });
     const k = this.snap ? 1 : 1 - Math.exp(-dt * speed); for (const n in g) this.cam[n] = (this.cam[n] ?? g[n]) + (g[n] - (this.cam[n] ?? g[n])) * k; this.snap = false;
-    const c = this.cam, live = mode === 'play' && !this.fall && sim.state === 'play', u = Math.pow(clamp(cy / 4.48 + .1, 0, 1.5), 1.4), sx = live ? this.lean * SWAY * u * (4 / this.levels) ** .5 : 0; this.sx = (this.sx || 0) + (sx - (this.sx || 0)) * Math.min(1, dt * 8);
+    const c = this.cam, live = mode === 'play' && !this.fall && sim.state === 'play', u = Math.pow(clamp(cy / 4.48 + .1, 0, 1.5), 1.4), sx = live ? this.lean * SWAY * u * this.norm : 0; this.sx = (this.sx || 0) + (sx - (this.sx || 0)) * Math.min(1, dt * 8);
     const a = lane + c.az; this.camera.position.set(Math.sin(a) * c.dist, c.y, Math.cos(a) * c.dist).addScaledVector(this.dir, this.sx * .55); this.look.set(Math.sin(lane) * c.r * .6, c.lookY, Math.cos(lane) * c.r * .6).addScaledVector(this.dir, this.sx * .7);
     this.camera.up.set(0, 1, 0); this.camera.lookAt(this.look); if (!this.calm) this.camera.rotateZ(this.sx * .08); this.camera.fov = c.fov; this.camera.updateProjectionMatrix();
   }
