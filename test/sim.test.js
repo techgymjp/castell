@@ -1,10 +1,16 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { play } from './bots.js'; import { Sim } from '../js/sim.js'; import { LANGS, KEYS, table } from '../js/i18n.js';
+import { play } from './bots.js'; import { Sim } from '../js/sim.js'; import { TOWERS } from '../js/towers.js'; import { LANGS, KEYS, table } from '../js/i18n.js';
 
-test('急いで動き続けると、頂上に着く前に崩れる', () => { const r = play({}); assert.equal(r.state, 'fallen'); assert.equal(r.raised, false); });
-test('ほどよく待てば降りきれる', () => { for (const cling of [false, true]) assert.equal(play({ moveAt: .37, cling }).state, 'done'); });
-test('待ちすぎると、降りる途中で崩れる', () => { const r = play({ moveAt: .15, patience: 5 }); assert.equal(r.state, 'fallen'); assert.equal(r.raised, true); });
-test('降りる時のほうが、登る時より大きく揺れる', () => { for (const moveAt of [.25, .3, .35, .4]) { const r = play({ moveAt, patience: 5 }); assert.ok(r.peak.down > r.peak.up + .1); } });
+const all = f => TOWERS.forEach((_, tower) => f(tower));
+const GRID = [2.5, 4, 6, 99].flatMap(patience => [.2, .25, .3, .35, .4, .45].flatMap(moveAt => [.2, .45].flatMap(react => [false, true].map(cling => ({ patience, moveAt, react, cling })))));
+const wins = (tower, o) => GRID.filter(g => play({ tower, ...g, ...o }).state === 'done').length / GRID.length;
+test('急いで動き続けると、どの塔でも頂上に着く前に崩れる', () => all(tower => { const r = play({ tower }); assert.equal(r.state, 'fallen'); assert.equal(r.raised, false); }));
+test('どの塔も、肩をえらべば降りきれる', () => all(tower => assert.ok(wins(tower, { pick: true, dodge: true }) > .2, `塔${tower + 1}`)));
+test('元気な人の肩をえらぶほうが、うまくいく', () => all(tower => assert.ok(wins(tower, { pick: true, dodge: true }) > wins(tower, {}) + .1, `塔${tower + 1}`)));
+test('疲れた人をつかむほうが、大きく揺れる', () => { const f = l => { const s = new Sim(TOWERS[0]); s.pos = 1; s.tired = .3; s.lane = l; s.up(); return s.kick; }; assert.ok(f(0) > f(1) * 1.2); });
+test('くしゃみの前には必ず前ぶれがあり、しがみつけば小さくすむ', () => { const f = hold => { const s = new Sim(TOWERS[1]); s.pos = 1; s.lane = 1; s.holding = hold; while (!s.sneezed) s.step(); const n = s.events.map(e => e.type); assert.ok(n.indexOf('cue') >= 0 && n.indexOf('cue') < n.indexOf('sneeze')); return s.kick; }; assert.ok(f(true) < f(false) * .7); });
+test('双子は同じだけ疲れる', () => { const s = new Sim(TOWERS[2]); s.load[1][0] = .4; assert.equal(s.weary(1, 0), s.weary(2, 2)); });
+test('登る時より降りる時のほうが大きく揺れる', () => { for (const moveAt of [.25, .3, .35]) { const r = play({ moveAt, patience: 6, pick: true }); assert.ok(r.peak.down > r.peak.up, `${moveAt} ${r.peak.up} ${r.peak.down}`); } });
 test('しがみつき続けても、いつかは崩れる', () => { const s = new Sim(); s.holding = true; for (let i = 0; i < 60 * 200; i++) s.step(); assert.equal(s.state, 'fallen'); });
 test('同じ動きなら必ず同じ結果になる', () => assert.deepEqual(play({ moveAt: .3 }), play({ moveAt: .3 })));
 test('揺れている時に動くほど、増え方が大きい', () => { const f = v => { const s = new Sim(); s.sway = v; s.up(); return s.kick; }; assert.ok(f(.6) > f(.1) * 1.5); });

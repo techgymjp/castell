@@ -1,5 +1,5 @@
 // 20言語。1つ目は言語の名前、そのあとの並び順は KEYS と同じ。{n}=段 {t}=時間、| は言い回しの区切り。
-export const KEYS = ['title', 'start', 'howto', 'back', 'loading', 'safe', 'goal', 'cUp', 'cDown', 'cHold', 'cTop', 'tip1', 'tip2', 'tip3', 'say1', 'say2', 'say3', 'realize', 'done', 'doneSub', 'half', 'halfSub', 'fell', 'fellSub', 'levels', 'time', 'again', 'share', 'home', 'copied', 'shDone', 'shHalf', 'shFell', 'sound'];
+export const KEYS = ['title', 'start', 'howto', 'back', 'loading', 'safe', 'goal', 'cUp', 'cDown', 'cHold', 'cTop', 'tip1', 'tip2', 'tip3', 'say1', 'say2', 'say3', 'realize', 'done', 'doneSub', 'half', 'halfSub', 'fell', 'fellSub', 'levels', 'time', 'again', 'share', 'home', 'copied', 'shDone', 'shHalf', 'shFell', 'sound', 'next', 'cSide', 'tip4', 'tip5', 'tip6', 'cue', 'sneeze', 'all'];
 
 const L = {
 ja: ['日本語',
@@ -37,6 +37,14 @@ ja: ['日本語',
   '人間タワーの頂上で手を挙げた！でも、降りる途中で崩れた……。', // shHalf
   '人間タワー、{n}段目で崩れた……。次こそ頂上へ！', // shFell
   '音', // sound
+  '次の塔へ', // next
+  'となりの人の肩へ移る', // cSide
+  '疲れて震えている人の肩をつかむと、大きく揺れる。元気な人の肩をえらぼう。', // tip4
+  '白い帽子のパン屋が鼻をむずむずさせたら、もうすぐくしゃみ。しがみついて耐えよう。', // tip5
+  '紺のしま服の漁師は疲れにくい。黄緑の服の新人はすぐ震える。赤い服の双子は、いっしょに震える。', // tip6
+  'ハ……ハ……', // cue
+  'ハックション！', // sneeze
+  'すべての塔を完成させた！', // all
 ],
 en: ['English',
   'Human Tower', // title
@@ -73,6 +81,14 @@ en: ['English',
   'I raised my hand at the top of the human tower… then it fell on the way down!', // shHalf
   'My human tower fell at level {n}. Next time, the top!', // shFell
   'Sound', // sound
+  'Next tower', // next
+  'Move to the next person’s shoulders', // cSide
+  'Grabbing someone tired and shaking makes the tower sway a lot. Choose someone who still has strength.', // tip4
+  'When the baker in the white cap wrinkles their nose, a sneeze is coming. Cling on!', // tip5
+  'The fisher in navy stripes hardly tires. The rookie in lime green shakes early. The twins in red shake together.', // tip6
+  'Ah… ah…', // cue
+  'ACHOO!', // sneeze
+  'You completed every tower!', // all
 ],
 es: ['Español',
   'Torre Humana', // title
@@ -109,6 +125,14 @@ es: ['Español',
   'Levanté la mano en la cima de la torre humana… ¡y se cayó cuando bajaba!', // shHalf
   'Mi torre humana se cayó en el piso {n}. ¡La próxima, hasta la cima!', // shFell
   'Sonido', // sound
+  'Siguiente torre', // next
+  'Pasar a los hombros de al lado', // cSide
+  'Si te agarras a alguien cansado que tiembla, la torre se balancea mucho. Elige a alguien con fuerzas.', // tip4
+  'Si quien lleva el gorro blanco de panadero arruga la nariz, viene un estornudo. ¡Agárrate fuerte!', // tip5
+  'Quien pesca, de rayas azul marino, casi no se cansa. Quien es novato, de verde lima, tiembla pronto. Los gemelos de rojo tiemblan a la vez.', // tip6
+  'Ah… ah…', // cue
+  '¡ACHÍS!', // sneeze
+  '¡Has completado todas las torres!', // all
 ],
 pt: ['Português',
   'Torre Humana', // title
@@ -145,6 +169,14 @@ pt: ['Português',
   'Levantei a mão no topo da torre humana… e ela caiu na descida!', // shHalf
   'Minha torre humana caiu no andar {n}. Na próxima, chego ao topo!', // shFell
   'Som', // sound
+  'Próxima torre', // next
+  'Passar para os ombros ao lado', // cSide
+  'Agarrar alguém cansado e tremendo faz a torre balançar muito. Escolha quem ainda tem força.', // tip4
+  'Quando o padeiro de gorro branco franzir o nariz, vem um espirro. Agarre-se!', // tip5
+  'O pescador de listras azul-marinho quase não se cansa. O novato de verde-limão treme cedo. Os gêmeos de vermelho tremem juntos.', // tip6
+  'Ah… ah…', // cue
+  'ATCHIM!', // sneeze
+  'Você completou todas as torres!', // all
 ],
 de: ['Deutsch',
   'Menschenturm', // title
@@ -181,6 +213,14 @@ de: ['Deutsch',
   'Ich habe oben auf dem Menschenturm die Hand gehoben… und beim Abstieg ist er eingestürzt!', // shHalf
   'Mein Menschenturm ist auf Stufe {n} eingestürzt. Nächstes Mal bis ganz nach oben!', // shFell
   'Ton', // sound
+  'Nächster Turm', // next
+  'Zu den Schultern nebenan wechseln', // cSide
+  'Wer sich an müden, zitternden Leuten festhält, bringt den Turm stark ins Schwanken. Wähle jemanden mit Kraft.', // tip4
+  'Rümpft der Bäcker mit der weißen Mütze die Nase, kommt gleich ein Niesen. Festklammern!', // tip5
+  'Der Fischer mit den dunkelblauen Streifen wird kaum müde. Der Neuling in Hellgrün zittert früh. Die Zwillinge in Rot zittern gemeinsam.', // tip6
+  'Ha… ha…', // cue
+  'HATSCHI!', // sneeze
+  'Du hast alle Türme geschafft!', // all
 ],
 fr: ['Français',
   'Tour Humaine', // title
@@ -217,6 +257,14 @@ fr: ['Français',
   'J’ai levé la main au sommet de la tour humaine… et elle s’est écroulée à la descente !', // shHalf
   'Ma tour humaine s’est écroulée à l’étage {n}. La prochaine fois, le sommet !', // shFell
   'Son', // sound
+  'Tour suivante', // next
+  'Passer aux épaules d’à côté', // cSide
+  'S’agripper à quelqu’un de fatigué qui tremble fait beaucoup balancer la tour. Choisissez quelqu’un en forme.', // tip4
+  'Quand le boulanger au bonnet blanc plisse le nez, il va éternuer. Agrippez-vous !', // tip5
+  'Le pêcheur à rayures bleu marine ne fatigue presque pas. Le débutant en vert citron tremble vite. Les jumeaux en rouge tremblent ensemble.', // tip6
+  'Ah… ah…', // cue
+  'ATCHOUM !', // sneeze
+  'Vous avez terminé toutes les tours !', // all
 ],
 it: ['Italiano',
   'Torre Umana', // title
@@ -253,6 +301,14 @@ it: ['Italiano',
   'Ho alzato la mano in cima alla torre umana… ed è crollata durante la discesa!', // shHalf
   'La mia torre umana è crollata al piano {n}. La prossima volta arrivo in cima!', // shFell
   'Audio', // sound
+  'Prossima torre', // next
+  'Passa alle spalle accanto', // cSide
+  'Aggrapparsi a chi è stanco e trema fa oscillare molto la torre. Scegli chi ha ancora forza.', // tip4
+  'Quando il fornaio col berretto bianco arriccia il naso, sta per starnutire. Tieniti forte!', // tip5
+  'Il pescatore a righe blu si stanca pochissimo. Il novellino in verde lime trema presto. I gemelli in rosso tremano insieme.', // tip6
+  'Ah… ah…', // cue
+  'ETCIÙ!', // sneeze
+  'Hai completato tutte le torri!', // all
 ],
 ko: ['한국어',
   '인간 탑 오르기', // title
@@ -289,6 +345,14 @@ ko: ['한국어',
   '인간 탑 꼭대기에서 손을 들었다! 그런데 내려오다 무너졌다…', // shHalf
   '인간 탑이 {n}단에서 무너졌다… 다음엔 꼭대기까지!', // shFell
   '소리', // sound
+  '다음 탑으로', // next
+  '옆 사람 어깨로 옮기기', // cSide
+  '지쳐서 떠는 사람의 어깨를 잡으면 크게 흔들려요. 힘이 남은 사람을 고르세요.', // tip4
+  '하얀 모자를 쓴 제빵사가 코를 찡긋하면 곧 재채기가 나와요. 꼭 매달려 버티세요!', // tip5
+  '남색 줄무늬 어부는 잘 지치지 않아요. 연두색 옷의 신입은 금방 떨어요. 빨간 옷의 쌍둥이는 함께 떨어요.', // tip6
+  '에… 에…', // cue
+  '에취!', // sneeze
+  '모든 탑을 완성했어요!', // all
 ],
 'zh-Hant': ['繁體中文',
   '攀登人塔', // title
@@ -325,6 +389,14 @@ ko: ['한국어',
   '我在人塔頂端舉起了手！但下來的途中倒塌了……', // shHalf
   '人塔在第{n}層倒塌了……下次一定要登頂！', // shFell
   '聲音', // sound
+  '下一座塔', // next
+  '移到旁邊的人的肩膀', // cSide
+  '抓住疲累發抖的人，塔會晃得很厲害。選還有力氣的人吧。', // tip4
+  '戴白帽的麵包師傅皺鼻子時，就快打噴嚏了。緊緊抱住撐過去！', // tip5
+  '穿深藍條紋的漁夫不容易累。穿黃綠色的新手很快就發抖。穿紅色的雙胞胎會一起發抖。', // tip6
+  '哈……哈……', // cue
+  '哈啾！', // sneeze
+  '所有的塔都完成了！', // all
 ],
 id: ['Bahasa Indonesia',
   'Menara Manusia', // title
@@ -361,6 +433,14 @@ id: ['Bahasa Indonesia',
   'Aku mengangkat tangan di puncak menara manusia… lalu runtuh saat turun!', // shHalf
   'Menara manusiaku runtuh di tingkat {n}. Lain kali sampai puncak!', // shFell
   'Suara', // sound
+  'Menara berikutnya', // next
+  'Pindah ke bahu orang di sebelah', // cSide
+  'Memegang orang yang lelah dan gemetar membuat menara sangat goyang. Pilih yang masih kuat.', // tip4
+  'Kalau tukang roti bertopi putih mengernyitkan hidung, sebentar lagi ia bersin. Berpegangan erat!', // tip5
+  'Nelayan bergaris biru tua jarang lelah. Si pemula berbaju hijau limau cepat gemetar. Si kembar berbaju merah gemetar bersama.', // tip6
+  'Ha… ha…', // cue
+  'HACIH!', // sneeze
+  'Semua menara selesai!', // all
 ],
 ru: ['Русский',
   'Башня из людей', // title
@@ -397,6 +477,14 @@ ru: ['Русский',
   'Рука поднята на вершине башни из людей… но на спуске всё рухнуло!', // shHalf
   'Моя башня из людей рухнула на ярусе {n}. В следующий раз — до вершины!', // shFell
   'Звук', // sound
+  'Следующая башня', // next
+  'Перейти на плечи соседа', // cSide
+  'Если схватиться за уставшего и дрожащего, башня сильно качнётся. Выбирай того, у кого есть силы.', // tip4
+  'Если пекарь в белой шапке морщит нос, он сейчас чихнёт. Держись крепче!', // tip5
+  'Рыбак в тёмно-синюю полоску почти не устаёт. Новичок в салатовом быстро начинает дрожать. Близнецы в красном дрожат вместе.', // tip6
+  'А… а…', // cue
+  'АПЧХИ!', // sneeze
+  'Все башни построены!', // all
 ],
 vi: ['Tiếng Việt',
   'Tháp Người', // title
@@ -433,6 +521,14 @@ vi: ['Tiếng Việt',
   'Tôi đã giơ tay trên đỉnh tháp người… rồi tháp đổ khi đang xuống!', // shHalf
   'Tháp người của tôi đổ ở tầng {n}. Lần sau sẽ lên tới đỉnh!', // shFell
   'Âm thanh', // sound
+  'Tháp tiếp theo', // next
+  'Chuyển sang vai người bên cạnh', // cSide
+  'Bám vào người đang mệt và run sẽ làm tháp lắc mạnh. Hãy chọn người còn khỏe.', // tip4
+  'Khi thợ bánh đội mũ trắng nhăn mũi, họ sắp hắt hơi. Bám thật chặt!', // tip5
+  'Ngư dân áo sọc xanh đậm rất lâu mệt. Người mới áo xanh chanh run sớm. Cặp song sinh áo đỏ cùng run với nhau.', // tip6
+  'Hắt… hắt…', // cue
+  'HẮT XÌ!', // sneeze
+  'Bạn đã hoàn thành mọi tòa tháp!', // all
 ],
 tr: ['Türkçe',
   'İnsan Kulesi', // title
@@ -469,6 +565,14 @@ tr: ['Türkçe',
   'İnsan kulesinin tepesinde elimi kaldırdım… ama inerken yıkıldı!', // shHalf
   'İnsan kulem {n}. katta yıkıldı. Bir dahaki sefere tepeye!', // shFell
   'Ses', // sound
+  'Sonraki kule', // next
+  'Yandaki kişinin omzuna geç', // cSide
+  'Yorgun ve titreyen birine tutunmak kuleyi çok sallar. Gücü yerinde olanı seç.', // tip4
+  'Beyaz şapkalı fırıncı burnunu kırıştırırsa hapşırmak üzeredir. Sıkı tutun!', // tip5
+  'Lacivert çizgili balıkçı kolay yorulmaz. Açık yeşilli acemi çabuk titrer. Kırmızılı ikizler birlikte titrer.', // tip6
+  'Ha… ha…', // cue
+  'HAPŞU!', // sneeze
+  'Bütün kuleleri tamamladın!', // all
 ],
 th: ['ไทย',
   'หอคอยมนุษย์', // title
@@ -505,6 +609,14 @@ th: ['ไทย',
   'ชูมือบนยอดหอคอยมนุษย์ได้แล้ว… แต่ล้มระหว่างทางลง!', // shHalf
   'หอคอยมนุษย์ล้มที่ชั้น {n} คราวหน้าต้องถึงยอด!', // shFell
   'เสียง', // sound
+  'หอถัดไป', // next
+  'ย้ายไปไหล่ของคนข้าง ๆ', // cSide
+  'ถ้าจับไหล่คนที่เหนื่อยจนตัวสั่น หอจะโยกแรงมาก เลือกคนที่ยังมีแรงเถอะ', // tip4
+  'ถ้าคนทำขนมปังหมวกขาวย่นจมูก อีกเดี๋ยวจะจาม เกาะให้แน่น!', // tip5
+  'ชาวประมงเสื้อลายสีกรมท่าไม่ค่อยเหนื่อย มือใหม่เสื้อสีเขียวมะนาวสั่นเร็ว ฝาแฝดเสื้อแดงจะสั่นพร้อมกัน', // tip6
+  'ฮะ… ฮะ…', // cue
+  'ฮัดชิ้ว!', // sneeze
+  'สร้างหอครบทุกหอแล้ว!', // all
 ],
 ar: ['العربية',
   'البرج البشري', // title
@@ -541,6 +653,14 @@ ar: ['العربية',
   'رفعتُ يدي على قمة البرج البشري… ثم انهار أثناء النزول!', // shHalf
   'انهار برجي البشري عند الطابق {n}. في المرة القادمة إلى القمة!', // shFell
   'الصوت', // sound
+  'البرج التالي', // next
+  'الانتقال إلى كتفي الشخص المجاور', // cSide
+  'التمسك بشخص متعب يرتجف يجعل البرج يتأرجح بشدة. اختر من لا يزال قويًا.', // tip4
+  'إذا جعّد الخباز ذو القبعة البيضاء أنفه فالعطسة قادمة. تشبّث جيدًا!', // tip5
+  'الصياد ذو الخطوط الكحلية نادرًا ما يتعب. المبتدئ ذو القميص الأخضر الليموني يرتجف سريعًا. التوأمان بالأحمر يرتجفان معًا.', // tip6
+  'آه… آه…', // cue
+  'عطسة!', // sneeze
+  'أكملت كل الأبراج!', // all
 ],
 hi: ['हिन्दी',
   'मानव मीनार', // title
@@ -577,6 +697,14 @@ hi: ['हिन्दी',
   'मानव मीनार की चोटी पर हाथ उठाया… पर उतरते समय सब गिर गया!', // shHalf
   'मेरी मानव मीनार मंज़िल {n} पर गिर गई। अगली बार चोटी तक!', // shFell
   'आवाज़', // sound
+  'अगली मीनार', // next
+  'बगल वाले के कंधों पर जाएँ', // cSide
+  'थके और काँपते व्यक्ति को पकड़ने से मीनार बहुत हिलती है। जिसमें दम बाकी हो, उसे चुनें।', // tip4
+  'सफ़ेद टोपी वाला बेकर नाक सिकोड़े तो छींक आने वाली है। कसकर पकड़ें!', // tip5
+  'गहरी नीली धारियों वाला मछुआरा कम थकता है। हल्के हरे कपड़ों वाला नया साथी जल्दी काँपता है। लाल कपड़ों वाले जुड़वाँ साथ-साथ काँपते हैं।', // tip6
+  'आ… आ…', // cue
+  'आक्छी!', // sneeze
+  'सारी मीनारें पूरी हो गईं!', // all
 ],
 bn: ['বাংলা',
   'মানব মিনার', // title
@@ -613,6 +741,14 @@ bn: ['বাংলা',
   'মানব মিনারের চূড়ায় হাত তুলেছি… কিন্তু নামার সময় ভেঙে পড়ল!', // shHalf
   'আমার মানব মিনার {n} নম্বর তলায় ভেঙে পড়ল। পরের বার চূড়ায়!', // shFell
   'শব্দ', // sound
+  'পরের মিনার', // next
+  'পাশের জনের কাঁধে যান', // cSide
+  'ক্লান্ত হয়ে কাঁপছে এমন কাউকে ধরলে মিনার খুব দোলে। যার শক্তি আছে তাকে বেছে নিন।', // tip4
+  'সাদা টুপি পরা রুটিওয়ালা নাক কুঁচকালে এখনই হাঁচি আসবে। শক্ত করে ধরে থাকুন!', // tip5
+  'গাঢ় নীল ডোরাকাটা জেলে সহজে ক্লান্ত হয় না। হালকা সবুজ জামার নতুন জন তাড়াতাড়ি কাঁপে। লাল জামার যমজ একসঙ্গে কাঁপে।', // tip6
+  'হ্যাঁ… হ্যাঁ…', // cue
+  'হ্যাঁচ্চো!', // sneeze
+  'সব মিনার সম্পূর্ণ!', // all
 ],
 ur: ['اردو',
   'انسانی مینار', // title
@@ -649,6 +785,14 @@ ur: ['اردو',
   'انسانی مینار کی چوٹی پر ہاتھ اٹھایا… مگر اترتے وقت سب گر گیا!', // shHalf
   'میرا انسانی مینار منزل {n} پر گر گیا۔ اگلی بار چوٹی تک!', // shFell
   'آواز', // sound
+  'اگلا مینار', // next
+  'ساتھ والے کے کندھوں پر جائیں', // cSide
+  'تھکے اور کانپتے شخص کو پکڑنے سے مینار بہت ڈولتا ہے۔ جس میں ابھی طاقت ہو اسے چنیں۔', // tip4
+  'سفید ٹوپی والا نانبائی ناک سکیڑے تو چھینک آنے والی ہے۔ مضبوطی سے پکڑیں!', // tip5
+  'گہری نیلی دھاریوں والا مچھیرا کم تھکتا ہے۔ ہلکے سبز کپڑوں والا نیا ساتھی جلد کانپتا ہے۔ سرخ کپڑوں والے جڑواں ایک ساتھ کانپتے ہیں۔', // tip6
+  'آ… آ…', // cue
+  'آچھی!', // sneeze
+  'تمام مینار مکمل ہو گئے!', // all
 ],
 sw: ['Kiswahili',
   'Mnara wa Watu', // title
@@ -685,6 +829,14 @@ sw: ['Kiswahili',
   'Niliinua mkono kileleni mwa mnara wa watu… kisha ukaanguka nikishuka!', // shHalf
   'Mnara wangu wa watu ulianguka kwenye ngazi ya {n}. Mara ijayo hadi kileleni!', // shFell
   'Sauti', // sound
+  'Mnara unaofuata', // next
+  'Hamia mabega ya mtu wa pembeni', // cSide
+  'Ukimshika mtu aliyechoka na anayetetemeka, mnara unayumba sana. Chagua mwenye nguvu bado.', // tip4
+  'Mwokaji mwenye kofia nyeupe akikunja pua, chafya inakuja. Shikilia kwa nguvu!', // tip5
+  'Mvuvi wa mistari ya bluu iliyokolea hachoki upesi. Mgeni wa kijani cha limau hutetemeka mapema. Mapacha wa nguo nyekundu hutetemeka pamoja.', // tip6
+  'Ha… ha…', // cue
+  'CHAFYA!', // sneeze
+  'Umekamilisha minara yote!', // all
 ],
 ta: ['தமிழ்',
   'மனிதக் கோபுரம்', // title
@@ -721,6 +873,14 @@ ta: ['தமிழ்',
   'மனிதக் கோபுரத்தின் உச்சியில் கையை உயர்த்தினேன்… ஆனால் இறங்கும்போது சரிந்தது!', // shHalf
   'என் மனிதக் கோபுரம் {n}-வது அடுக்கில் சரிந்தது. அடுத்த முறை உச்சி வரை!', // shFell
   'ஒலி', // sound
+  'அடுத்த கோபுரம்', // next
+  'பக்கத்தில் உள்ளவரின் தோளுக்கு மாறு', // cSide
+  'களைத்து நடுங்குபவரைப் பிடித்தால் கோபுரம் அதிகம் ஆடும். இன்னும் வலிமை உள்ளவரைத் தேர்ந்தெடு.', // tip4
+  'வெள்ளைத் தொப்பி அணிந்த ரொட்டிக்காரர் மூக்கைச் சுருக்கினால் தும்மல் வரப்போகிறது. இறுகப் பிடி!', // tip5
+  'கருநீலக் கோடு போட்ட மீனவர் எளிதில் களைப்பதில்லை. இளம்பச்சை உடை புதியவர் விரைவில் நடுங்குவார். சிவப்பு உடை இரட்டையர் ஒன்றாக நடுங்குவர்.', // tip6
+  'ஆ… ஆ…', // cue
+  'அச்சூ!', // sneeze
+  'எல்லாக் கோபுரங்களும் முடிந்தன!', // all
 ],
 };
 export const LANGS = Object.keys(L);

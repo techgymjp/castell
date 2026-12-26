@@ -25,9 +25,12 @@ body[data-screen=loading] .round, body[data-screen=how] .round { display: none; 
 
 #title { flex-direction: column; align-items: center; justify-content: space-between; pointer-events: none; }
 #title > * { pointer-events: auto; }
-h1 { margin-top: 5vh; padding: 0 8px; font-size: clamp(2.5rem, 13vw, 4.6rem); line-height: 1.12; font-weight: 900; text-align: center; text-wrap: balance; color: var(--cream); -webkit-text-stroke: 10px var(--plum); paint-order: stroke fill; }
+h1 { margin-top: max(5vh, 50px); padding: 0 8px; font-size: clamp(2.5rem, 13vw, 4.6rem); line-height: 1.12; font-weight: 900; text-align: center; text-wrap: balance; color: var(--cream); -webkit-text-stroke: 10px var(--plum); paint-order: stroke fill; }
 .menu { width: min(300px, 78vw); display: grid; gap: 14px; }
 select { text-align: center; text-align-last: center; appearance: none; background: #fff6e4d9; box-shadow: none; min-height: 44px; justify-self: center; font-weight: 600; }
+
+#towers { display: flex; justify-content: center; gap: 8px; } #towers button { min-width: 46px; min-height: 46px; padding: 6px; border-radius: 12px; } #towers .on { background: var(--sun); }
+#towers:empty { display: none; }
 
 #how { background: #5a2f4fb8; align-items: center; justify-content: center; }
 .sheet { width: min(460px, 100%); max-height: 100%; background: var(--cream); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
@@ -45,6 +48,7 @@ select { text-align: center; text-align-last: center; appearance: none; backgrou
 .card h2 { font-size: 1.9rem; line-height: 1.2; font-weight: 900; color: var(--clay); text-wrap: balance; }
 .card dl { display: flex; justify-content: center; gap: 36px; }
 .card dt { font-size: .85rem; opacity: .75; } .card dd { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
+#again:not(.main) { background: #f3dfbf; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .row button { padding: 10px 8px; line-height: 1.2; background: #f3dfbf; }
 
 #bubble { position: fixed; left: 0; top: 0; z-index: 2; pointer-events: none; background: #fff; border-radius: 16px; padding: 7px 14px; font-weight: 800; max-width: 62vw; will-change: transform; }
@@ -57,6 +61,7 @@ select { text-align: center; text-align-last: center; appearance: none; backgrou
 svg .mv { animation: up 1.3s ease-in-out infinite; } .down svg .mv { animation-name: down; } .tap svg .mv { animation-name: tap; }
 @keyframes up { 0%, 15% { transform: translateY(14px); } 60%, 100% { transform: translateY(-14px); } }
 @keyframes down { 0%, 15% { transform: translateY(-14px); } 60%, 100% { transform: translateY(14px); } }
+.side svg .mv { animation-name: side; } @keyframes side { 0%, 15% { transform: translateX(-16px); } 60%, 100% { transform: translateX(16px); } }
 @keyframes tap { 0%, 40%, 100% { transform: translateY(-5px); } 60%, 80% { transform: translateY(5px); } }
 .sheet svg .mv { animation: none; }
 

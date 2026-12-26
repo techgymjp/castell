@@ -1,5 +1,8 @@
 import { Sim, STEP } from './sim.js';
+import { TOWERS } from './towers.js';
 import { View } from './view.js';
+import { loadPeople } from './people.js';
+import { loadWorld } from './world.js';
 import { audio } from './audio.js';
 import { LANGS, nameOf, table, isRTL, detect } from './i18n.js';
 
@@ -28,37 +31,42 @@ const key = (x, s) => `<rect x="${50 - x / 2}" y="30" width="${x}" height="42" r
 const ICON = {
   up: `<path d="M22 66V30m-9 10 9-11 9 11" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="mv">${finger}</g>`,
   down: `<path d="M22 32v36m-9-10 9 11 9-11" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="mv">${finger}</g>`,
+  side: `<path d="M30 22 18 31l12 9M70 22l12 9-12 9M20 31h60" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="mv"><g transform="translate(10 20) scale(.8)">${finger}</g></g>`,
   tap: `<g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M52 27V17M37 32l-7-7M67 32l7-7"/></g><g class="mv">${finger}</g>`,
   hold: `<circle cx="52" cy="42" r="19" fill="none" stroke="currentColor" stroke-width="5"/>${finger}`,
 };
-const KEYICON = { up: key(46, '↑'), down: key(46, '↓'), tap: key(84, 'Space'), hold: key(84, 'Space') };
+const KEYICON = { up: key(46, '↑'), down: key(46, '↓'), side: key(84, '← →'), tap: key(84, 'Space'), hold: key(84, 'Space') };
 const icon = k => `<svg viewBox="0 0 100 100">${(touch ? ICON : KEYICON)[k]}</svg>`;
-function drawControls() { $('controls').innerHTML = [['up', T.cUp], ['down', T.cDown], ['hold', T.cHold], ['tap', T.cTop]].map(([k, t]) => `<li>${icon(k)}<span></span></li>`).join(''); [T.cUp, T.cDown, T.cHold, T.cTop].forEach((t, i) => { $('controls').children[i].lastChild.textContent = t; }); }
+function drawControls() { $('controls').innerHTML = [['up', T.cUp], ['down', T.cDown], ['side', T.cSide], ['hold', T.cHold], ['tap', T.cTop]].map(([k, t]) => `<li>${icon(k)}<span></span></li>`).join(''); [T.cUp, T.cDown, T.cSide, T.cHold, T.cTop].forEach((t, i) => { $('controls').children[i].lastChild.textContent = t; }); }
 
 // ---- 画面 ----
 let screen = 'loading', mode = 'title';
 const show = s => { screen = s; document.body.dataset.screen = s; if (s === 'title') fitTitle(); };
-const sim = new Sim(); let view;
+let open = Math.min(TOWERS.length - 1, Math.max(0, +store.get('open') || 0)), cur = open; // open: 遊べる塔の番号の上限
+const sim = new Sim(TOWERS[cur]); let view, sided = store.get('sided') === '1';
+function choose(n) { cur = n; sim.setTower(TOWERS[n]); view?.reset(sim); drawTowers(); }
+function drawTowers() { const e = $('towers'); e.replaceChildren(); if (open) for (let i = 0; i <= open; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.className = i === cur ? 'on' : ''; b.setAttribute('aria-pressed', i === cur); b.onclick = () => choose(i); e.append(b); } }
 
-let acc = 0, script = [], hintNow = '', idle = 0, talkAt = 0, breathAt = 0, heartAt = 0, bub = null, turn = 0, result = null;
+let acc = 0, script = [], hintNow = '', idle = 0, talkAt = 0, breathAt = 0, heartAt = 0, bub = null, turn = 0, result = null, peakPos = 0, roar = null;
 const later = (sec, fn) => script.push({ at: sec, fn });
 function begin() {
-  audio.unlock(); sim.reset(); view.reset(); acc = 0; script = []; bub = null; idle = 0; talkAt = 1.6; breathAt = heartAt = 0; result = null; press = null; queued = null;
-  mode = 'play'; show('play'); audio.crowd(.16); audio.play('drum', .7);
+  audio.unlock(); sim.reset(); view.reset(sim); acc = 0; frames = slow = 0; script = []; bub = null; idle = 0; talkAt = 1.6; breathAt = heartAt = 0; result = null; press = null; queued = null; peakPos = 0; roar = null;
+  mode = 'play'; show('play'); audio.crowd(.16); audio.music(1); audio.play('drum', .7);
 }
-function toTitle() { sim.reset(); view.reset(); script = []; bub = null; mode = 'title'; show('title'); audio.crowd(.16); }
-$('start').onclick = begin; $('again').onclick = begin; $('home').onclick = toTitle;
+function toTitle() { sim.reset(); view.reset(sim); drawTowers(); audio.music(5, .55); script = []; bub = null; mode = 'title'; show('title'); audio.crowd(.16); }
+$('start').onclick = begin; $('again').onclick = begin; $('next').onclick = () => { choose(cur + 1); begin(); }; $('home').onclick = toTitle;
 $('openHow').onclick = () => show('how'); $('closeHow').onclick = () => show('title');
 
 // ---- 入力：指1本（はじく・押し続ける・押す） ----
 let press = null, queued = null;
-const act = { up: () => sim.up(), down: () => sim.down(), raise: () => sim.raise() };
+const act = { up: () => sim.up(), down: () => sim.down(), raise: () => sim.raise(), left: () => sim.side(-1), right: () => sim.side(1) };
 function command(k) { idle = 0; if (sim.busy) queued = { k, ttl: .3 }; else act[k](); }
 const live = () => mode === 'play' && screen === 'play' && sim.state === 'play';
 $('pad').addEventListener('pointerdown', e => { if (press || !live()) return; press = { id: e.pointerId, y: e.clientY, x: e.clientX, t: 0, used: false }; try { $('pad').setPointerCapture(e.pointerId); } catch { /* 古い端末 */ } });
 $('pad').addEventListener('pointermove', e => {
   if (!press || e.pointerId !== press.id || press.used) return; const dy = e.clientY - press.y, dx = e.clientX - press.x;
   if (Math.abs(dy) > 30 && Math.abs(dy) > Math.abs(dx) * 1.1) { press.used = true; sim.holding = false; if (live()) command(dy < 0 ? 'up' : 'down'); }
+  else if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy) * 1.1) { press.used = true; sim.holding = false; if (live()) command(dx < 0 ? 'left' : 'right'); }
 });
 const lift = e => { if (!press || e.pointerId !== press.id) return; if (!press.used && press.t < .35 && e.type === 'pointerup' && live() && sim.atTop && !sim.raised) command('raise'); press = null; sim.holding = false; };
 $('pad').addEventListener('pointerup', lift); $('pad').addEventListener('pointercancel', lift);
@@ -66,8 +74,8 @@ addEventListener('contextmenu', e => { if (e.target.id === 'pad') e.preventDefau
 let keyHeld = false;
 addEventListener('keydown', e => {
   if (!live()) return; const k = e.code;
-  if (['ArrowUp', 'ArrowDown', 'Space', 'KeyW', 'KeyS'].includes(k)) e.preventDefault(); if (e.repeat) return;
-  if (k === 'ArrowUp' || k === 'KeyW') command('up'); if (k === 'ArrowDown' || k === 'KeyS') command('down');
+  if (['ArrowUp', 'ArrowDown', 'Space', 'KeyW', 'KeyS', 'ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD'].includes(k)) e.preventDefault(); if (e.repeat) return;
+  if (k === 'ArrowUp' || k === 'KeyW') command('up'); if (k === 'ArrowDown' || k === 'KeyS') command('down'); if (k === 'ArrowLeft' || k === 'KeyA') command('left'); if (k === 'ArrowRight' || k === 'KeyD') command('right');
   if (k === 'Space') { if (sim.atTop && !sim.raised) command('raise'); else keyHeld = true; }
 });
 addEventListener('keyup', e => { if (e.code === 'Space') { keyHeld = false; sim.holding = false; } });
@@ -85,8 +93,7 @@ function drawBubble(dt) {
   b.style.transform = `translate(${bub.x.toFixed(1)}px,${bub.y.toFixed(1)}px)`;
 }
 function talk() {
-  const f = sim.tired, lvl = f < .15 ? 1 : f < .27 ? 2 : 3; turn++;
-  const tier = Math.max(0, Math.min(3, sim.pos - 1 - (turn % 2))), who = tier * 3 + 1 + (turn >> 1) % 2;
+  turn++; const tier = Math.max(0, Math.min(sim.levels - 1, sim.pos - (turn % 2))), lane = (sim.lane + 1 + (turn >> 1) % 2) % 3, who = tier * 3 + lane, f = sim.weary(tier, lane), lvl = f < .15 ? 1 : f < .3 ? 2 : 3;
   say(who, pickLine('say' + lvl), ['', 'weary', 'help'][lvl - 1], 2); audio.play(['okay', 'strain', 'panic'][lvl - 1], .5, .88 + (turn % 4) * .1);
   talkAt = sim.time + [5.5, 4.4, 3.2][lvl - 1];
 }
@@ -94,24 +101,30 @@ function talk() {
 // ---- 出来事 ----
 function on(e) {
   if (e.type === 'move') { audio.play('grab', .6, 1, .12); audio.play('grab', .45, .85, .5); audio.play(e.dir > 0 ? 'hup' : 'hupDown', .4, 1.05); if (e.sway > .38) { audio.play('gasp', .55); } if (view.sinceRaise > 0 && bub?.who === 'climber') bub = null; }
-  if (e.type === 'arrive') audio.play('grab', .4, .7);
+  if (e.type === 'move' && e.d && !sided) { sided = true; store.set('sided', 1); }
+  if (e.type === 'move' && e.pick > 1.25) later(.35, () => { if (sim.state === 'play') { say(e.tier * 3 + e.lane, pickLine('say3'), 'help', 1.5); audio.play('strain', .6, 1.1); } });
+  if (e.type === 'arrive') { audio.play('grab', .4, .7); if (!sim.raised) audio.music(sim.atTop ? 0 : 1 + 4 * sim.pos / (sim.levels - 1), 1, sim.atTop ? .25 : .5); if (sim.pos > peakPos && !sim.raised) { peakPos = sim.pos; audio.crowd(sim.atTop ? .06 : .16 + .1 * sim.pos / sim.levels); if (!sim.atTop) { audio.play('yay', .4 + .35 * sim.pos / sim.levels, .94 + sim.pos * .03); view.pop = .7; } } }
+  if (e.type === 'cue') { say(e.tier * 3 + e.lane, T.cue, 'weary', 1.4); audio.play('cue', .7); talkAt = Math.max(talkAt, sim.time + 3); }
+  if (e.type === 'sneeze') { view.who(e.tier, e.lane).sneeze = 1; say(e.tier * 3 + e.lane, T.sneeze, 'help', 1.1); audio.play('sneeze', .95); if (e.near) { audio.play('gasp', .5, 1, .15); navigator.vibrate?.(40); } }
   if (e.type === 'needRaise') idle = 9;
   if (e.type === 'raise') {
     bub = null; audio.crowd(.02, .08); talkAt = sim.time + 5.4;
-    later(.45, () => { audio.play('cheer', .95); view.world.burst(0, 6.4, .6); });
-    later(2.7, () => { audio.crowd(.05); audio.play('breath', .9); breathAt = sim.time + 2.2; say('climber', T.realize, '', 2.4); });
+    later(.4, () => { roar = audio.play('cheer', 1); audio.play('cheer', .5, 1.12, .35); audio.play('yay', .8); audio.crowd(.4, .2); view.world.burst(0, view.TOP + 2, .4); });
+    later(3, () => { if (roar) roar.gain.setTargetAtTime(0, audio.ctx.currentTime, .45); audio.crowd(.04); audio.music(1, .35, 1.2); audio.play('breath', .9); breathAt = sim.time + 2.2; say('climber', T.realize, '', 2.4); });
   }
   if (e.type === 'fall') {
-    bub = null; navigator.vibrate?.(60); audio.play('gasp', .9); audio.play('whoosh', .7); audio.crowd(.1);
+    bub = null; audio.music(0, 1, .12); if (roar) roar.gain.setTargetAtTime(0, audio.ctx.currentTime, .1); navigator.vibrate?.(60); audio.play('gasp', .9); audio.play('whoosh', .7); audio.crowd(.1);
     for (let i = 0; i < 5; i++) audio.play('soft', .55, .85 + i * .09, .85 + i * .16);
-    later(1.1, () => view.world.burst(0, 1.6, .8, 2)); later(1.25, () => audio.play('laugh', .8)); later(1.5, () => finish(e.raised ? 'half' : 'fell'));
+    later(1.1, () => view.world.burst(0, 1.6, .8, 2)); later(1.25, () => { audio.play('laugh', .8); audio.play('yay', .5, .95, .3); audio.music(3, .5, .8); }); later(1.5, () => finish(e.raised ? 'half' : 'fell'));
   }
-  if (e.type === 'done') { bub = null; audio.crowd(.16); audio.play('cheer', 1); audio.play('drum', .8, 1, .5); audio.play('drum', .8, 1.06, 2); view.world.burst(.4, 2.4, 1.6, 4); later(1.9, () => finish('done')); }
+  if (e.type === 'done') { bub = null; audio.crowd(.45, .2); audio.music(5, 1.25, .15); audio.play('cheer', 1); audio.play('cheer', .7, 1.1, 1.6); audio.play('yay', .9); view.world.burst(.4, 2.4, 1.6, 4); later(2.2, () => finish('done')); later(6, () => audio.crowd(.2, 1.5)); }
 }
 function seconds(s) { try { return new Intl.NumberFormat(lang, { style: 'unit', unit: 'second', unitDisplay: 'short', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(s); } catch { return s.toFixed(1) + ' s'; } }
 function finish(kind) {
-  result = { kind, n: kind === 'fell' ? Math.max(1, sim.best) : sim.T.levels, t: seconds(sim.time) };
-  $('rTitle').textContent = T[kind]; $('rSub').textContent = T[kind + 'Sub']; $('rLevels').textContent = kind === 'fell' ? sim.best : result.n; $('rTime').textContent = result.t; show('result');
+  result = { kind, n: kind === 'fell' ? Math.max(1, sim.best) : sim.levels, t: seconds(sim.time) };
+  const last = cur === TOWERS.length - 1, won = kind === 'done'; if (won && !last && open < cur + 1) { open = cur + 1; store.set('open', open); }
+  const nx = !last && open > cur; $('next').hidden = !(won && nx); $('again').className = won && nx ? '' : 'main';
+  $('rTitle').textContent = T[kind]; $('rSub').textContent = won && last ? T.all : T[kind + 'Sub']; $('rLevels').textContent = kind === 'fell' ? sim.best : result.n; $('rTime').textContent = result.t; show('result');
 }
 
 // ---- シェア ----
@@ -133,12 +146,14 @@ $('sound').onclick = () => { audio.unlock(); setMuted(!audio.muted); };
 document.addEventListener('visibilitychange', () => { audio.suspend(document.hidden); last = 0; });
 
 // ---- 手引きの絵：文字なしで、次にすることだけを見せる ----
+const next = d => { const t = sim.heldTier(sim.pos + 1), l = (sim.lane + d) % 3; return sim.weary(t, l) + (sim.tower.who[t][l] === 'r' ? .15 : 0); };
 function hint() {
   let h = '';
   if (live() && !sim.busy) {
     if (sim.pos === 0 && !sim.raised) h = sim.time > .9 ? 'up' : '';
     else if (sim.atTop && !sim.raised) h = idle > .7 ? 'tap' : '';
     else if (sim.atTop) h = view.sinceRaise > 3.4 ? 'down' : '';
+    else if (!sim.raised && !sided && idle > .8 && sim.pos > 0 && next(0) > Math.min(next(1), next(2)) + .1) h = 'side';
     else if (idle > 7) h = sim.raised ? 'down' : 'up';
   }
   if (h !== hintNow) { hintNow = h; const e = $('hint'); if (h) { e.innerHTML = icon(h); e.className = 'on ' + h; } else e.classList.remove('on'); }
@@ -173,11 +188,15 @@ function frame(now) {
 (async () => {
   setLang(q.get('lang') || store.get('lang') || detect(navigator.languages || [navigator.language])); setMuted(store.get('muted') === '1');
   const t0 = performance.now(); let resizeT;
-  try { view = new View($('view'), lite); } catch (e) { console.error(e); $('loading').lastElementChild.textContent = 'WebGL2 is not available.'; return; }
+  let pa = 0, pb = 0; const bar = () => { $('bar').style.transform = `scaleX(${pa * .35 + pb * .65})`; };
+  const sound = audio.loadAll(p => { pb = p; bar(); });
+  let kit, tex; try { [kit, tex] = await Promise.all([loadPeople(), loadWorld()]); } catch (e) { console.error(e); $('loading').lastElementChild.textContent = '↻'; $('loading').onclick = () => location.reload(); return; }
+  pa = 1; bar();
+  try { view = new View($('view'), kit, tex, lite); view.resize(); view.reset(sim); drawTowers(); } catch (e) { console.error(e); $('loading').lastElementChild.textContent = 'WebGL2 is not available.'; return; }
   addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { view.resize(); fitTitle(); }, 80); });
   view.update(STEP, sim, 'title'); // 最初の1枚を先に描き、開始直後の引っかかりを防ぐ
-  await audio.loadAll(p => { $('bar').style.transform = `scaleX(${p})`; });
+  await sound;
   await new Promise(r => setTimeout(r, Math.max(0, 1400 - (performance.now() - t0)))); // 「まねをしないで」を読む時間
   show('title'); requestAnimationFrame(frame);
-  if (q.has('debug')) window.castell = { sim, view, audio, begin, shareText };
+  if (q.has('debug')) window.castell = { sim, view, audio, begin, shareText, choose };
 })();
