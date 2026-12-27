@@ -90,7 +90,10 @@ body:not([data-screen=play]) :is(#count, #bubble, #hint) { display: none; }
 
 @media (min-aspect-ratio: 1/1) {
   h1 { margin-top: 1vh; font-size: clamp(2.2rem, 11vh, 4.6rem); }
-  #result { flex-direction: row; justify-content: flex-end; gap: 34px; padding-inline-end: max(24px, 7vw); } #photo { flex: none; height: min(70vh, 480px); }
+  /* 横画面：右端は音ボタンの分をあけ、写真は残った幅に収まる大きさにする */
+  #result { --card: min(400px, 48vw); --side: max(72px, 7vw); flex-direction: row; justify-content: flex-end; gap: 34px; padding-inline-end: var(--side); }
+  #result .card { width: var(--card); } #photo { flex: none; height: min(70vh, 480px, (100vw - var(--card) - var(--side) - 74px) * 1.25); }
 }
 @media (max-height: 480px) { .menu { width: min(660px, 100%); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .menu button { min-height: 46px; padding: 8px; font-size: 1rem; } #towers, .menu .row { grid-column: span 2; } .menu select { justify-self: stretch; } #towers:empty + .row { grid-column: span 2; } h1 { font-size: 13vh; } .card { gap: 7px; padding: 14px 20px; } }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { #result { padding-block: 10px calc(var(--bottom) + var(--banner-h) + 10px); } .card h2 { font-size: 1.5rem; } .card .main { min-height: 48px; } .card dt { font-size: .75rem; } .card dd { font-size: 1.25rem; } .card .row { gap: 8px; } .card .row button { padding: 8px 2px; font-size: .92rem; } #joined, #rSub { line-height: 1.25; } #joined svg { width: 34px; height: 34px; flex: none; } }
 @media (prefers-reduced-motion: reduce) { .card, #photo, svg .mv { animation: none; } }

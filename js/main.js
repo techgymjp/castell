@@ -59,6 +59,8 @@ let daily = null; // 今日の塔に挑んでいる間は、その日付
 const today = () => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), key: `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}` }; };
 const dailyResult = () => { try { const r = JSON.parse(store.get('daily')); return r?.key === today().key && ['done', 'half', 'fell'].includes(r.kind) && Number.isFinite(r.n) && Number.isFinite(r.time) ? r : null; } catch { return null; } };
 function drawDaily() { const r = dailyResult(); $('dailyMark').textContent = r ? { done: '★', half: '☆', fell: '✓' }[r.kind] : ''; }
+// 登り始めた時から、そこまでの結果を残す。途中で読み込み直しても、やめても、その日の1回に数える
+function saveDaily(kind = sim.raised ? 'half' : 'fell') { if (daily) store.set('daily', JSON.stringify({ kind, n: kind === 'fell' ? sim.best : sim.levels, time: sim.time, redo: redos, key: daily.key })); }
 function openDaily() { const t = today(), r = dailyResult(); daily = t; if (r) { audio.unlock(); view.photo = photoOf === t.key ? dailyPhoto : null; showResult(r); return; } via(() => { sim.setTower(dailyTower(t.y, t.m, t.d)); begin(); }); }
 // ---- 仲間集め ----
 let mates = store.get('mates') === null ? open : Math.min(MATE_MAX, Math.max(0, +store.get('mates') || 0)); // はじめての時は、これまでに完成させた塔の分
@@ -148,6 +150,7 @@ function talk() {
 
 // ---- 出来事 ----
 function on(e) {
+  if (['move', 'arrive', 'raise', 'done'].includes(e.type)) saveDaily(e.type === 'done' ? 'done' : undefined);
   if (e.type === 'move') { audio.play('grab', .6, 1, .12); audio.play('grab', .45, .85, .5); audio.play(e.dir > 0 ? 'hup' : 'hupDown', .4, 1.05); if (e.sway > .38) { audio.play('gasp', .55); } if (view.sinceRaise > 0 && bub?.who === 'climber') bub = null; }
   if (e.type === 'move' && e.d && !sided) { sided = true; store.set('sided', 1); }
   if (e.type === 'move' && e.pick > 1.25) later(.35, () => { if (sim.state === 'play') { say(e.tier * sim.width + e.lane, pickLine('say3'), 'help', 1.5); audio.play('strain', .6, 1.1); } });
@@ -176,7 +179,7 @@ function finish(kind) {
   const r = { kind, n: kind === 'fell' || kind === 'end' ? sim.best : sim.levels, time: sim.time, redo: redos };
   if (kind === 'end' && r.n > best) { best = r.n; store.set('best', best); }
   if (kind === 'done' && mates < MATE_MAX) { r.joined = MATES[mates % 4]; mates++; store.set('mates', mates); view.mates = mates / MATE_MAX; }
-  if (daily) { store.set('daily', JSON.stringify({ kind, n: r.n, time: r.time, redo: r.redo, key: daily.key })); dailyPhoto = view.photo; photoOf = daily.key; }
+  if (daily) { saveDaily(kind); dailyPhoto = view.photo; photoOf = daily.key; }
   else if (kind === 'done' && cur < TOWERS.length - 1 && open < cur + 1) { open = cur + 1; store.set('open', open); }
   showResult(r);
 }
