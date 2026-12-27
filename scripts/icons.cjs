@@ -10,6 +10,6 @@ const root = path.join(__dirname, '..'), res = path.join(root, 'android/app/src/
     await out('only', 48 * k, f('ic_launcher'), 10 * k); await out('only', 48 * k, f('ic_launcher_round'), 24 * k);
   }
   await out('only', 480, path.join(res, 'drawable-nodpi', 'splash_logo.png'), 240);
-  await out('only', 512, path.join(root, 'docs/store/icon-512.png'));
+  await out('only', 512, path.join(root, 'docs/store/play/icon-512.png'));
   await b.close();
 })();

@@ -61,7 +61,8 @@ Web 版には出ません。
 npm ci && npm run android:sync        # ゲームのファイルを android/ に入れる
 node scripts/android-names.mjs        # 題名を変えた時：20言語のアプリ名を書き直す
 python3 scripts/icons.py && node scripts/icons.cjs   # アイコンを変えた時
-node scripts/store/shots.cjs ja       # ストアの画像を撮り直す（en も）
+node scripts/store/shots.cjs          # ストアの画像（20言語）を撮り直す。1 や b で場面だけ
+node scripts/store/listings.mjs        # 掲載文の文字数を確かめて listings.json にまとめる
 ```
 
 ## 人と背景の素材
