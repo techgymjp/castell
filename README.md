@@ -49,7 +49,7 @@ Web 版には出ません。
 | 全画面 | 始める時、もう一回・次の塔へ、ひと休みからの再開、タイトルへ戻る時に毎回 |
 | 動画（見るかどうかは自分で選ぶ） | 崩れた時の「組み直し」。最後まで見ると、崩れた場所から続けられる。1回の挑戦で3回まで。使った回数は結果とシェア文に出る |
 
-本番の ID は、広告ユニットを `js/ads.js` の `production`、アプリ ID を `android/app/src/main/res/values/strings.xml` の `admob_app_id` に入れます。**全画面と動画の広告ユニットは、まだ空です。** 空の種類は本番ビルドでは出ません。
+本番の ID は、広告ユニットを `js/ads.js` の `production`、アプリ ID を `android/app/src/main/res/values/strings.xml` の `admob_app_id` に入れてあります。空の種類は本番ビルドでは出ません。
 
 ### Google Play 用の .aab
 
