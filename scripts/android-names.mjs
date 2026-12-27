@@ -5,6 +5,6 @@ const names = l => { const t = esc(table(l).title); return `    <string name="ap
 const ID = /name="admob_app_id"[^>]*>([^<]+)/.exec(fs.readFileSync(new URL('values/strings.xml', res), 'utf8'))[1];
 for (const l of LANGS) {
   const dir = new URL((l === 'en' ? 'values' : DIR[l] || 'values-' + l) + '/', res); fs.mkdirSync(dir, { recursive: true });
-  const more = l === 'en' ? `    <string name="package_name" translatable="false">jp.techgym.castell</string>\n    <string name="custom_url_scheme" translatable="false">jp.techgym.castell</string>\n    <!-- AdMob のアプリ ID。いまは Google 公式のテスト用。本番の ID が届いたら差し替える -->\n    <string name="admob_app_id" translatable="false">${ID}</string>\n` : '';
+  const more = l === 'en' ? `    <string name="package_name" translatable="false">jp.techgym.castell</string>\n    <string name="custom_url_scheme" translatable="false">jp.techgym.castell</string>\n    <!-- AdMob のアプリ ID -->\n    <string name="admob_app_id" translatable="false">${ID}</string>\n` : '';
   fs.writeFileSync(new URL('strings.xml', dir), `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n${names(l)}${more}</resources>\n`);
 }

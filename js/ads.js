@@ -4,7 +4,7 @@ const UNITS = {
   android: {
     // Google 公式のテスト用広告ユニット
     test: { banner: 'ca-app-pub-3940256099942544/9214589741', interstitial: 'ca-app-pub-3940256099942544/1033173712', rewarded: 'ca-app-pub-3940256099942544/5224354917' },
-    production: { banner: '', interstitial: '', rewarded: '' },
+    production: { banner: 'ca-app-pub-6411535997477460/1028455560', interstitial: '', rewarded: '' },
   },
 };
 const RETRY_MS = 20000; // 読み込みに失敗したら、少し待って再挑戦する
